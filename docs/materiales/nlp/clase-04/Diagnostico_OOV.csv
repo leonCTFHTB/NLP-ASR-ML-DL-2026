@@ -1,0 +1,12 @@
+﻿Palabra,En vocabulario,Ocurrencias n-gramas,Cadenas vistas,Ocurrencias con bucket visto,Cobertura exacta,Norma del vector
+juega,True,14,14,14,1.0,3.784168004989624
+juegan,False,18,11,11,0.6111111111111112,2.216417074203491
+jugador,True,22,22,22,1.0,4.00751256942749
+jugando,True,22,22,22,1.0,3.690300703048706
+perro,True,14,14,14,1.0,3.364737033843994
+perros,True,18,18,18,1.0,4.003401279449463
+perrito,False,22,7,13,0.3181818181818182,1.538753867149353
+gato,True,10,10,10,1.0,3.6245148181915283
+gatos,True,14,14,14,1.0,3.9238646030426025
+qzxvñ,False,14,0,4,0.0,0.904176652431488
+,False,0,0,0,,0.0

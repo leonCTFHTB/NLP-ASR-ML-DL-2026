@@ -1,0 +1,25 @@
+{
+  "input_shape": [
+    3,
+    32,
+    32
+  ],
+  "num_classes": 3,
+  "use_batchnorm": false,
+  "classes": [
+    "barra vertical",
+    "barra horizontal",
+    "anillo"
+  ],
+  "normalization_mean": [
+    0.1711283177137375,
+    0.17418856918811798,
+    0.17085544764995575
+  ],
+  "normalization_std": [
+    0.2128187119960785,
+    0.2194463461637497,
+    0.21180586516857147
+  ],
+  "best_epoch": 6
+}

@@ -1,0 +1,6 @@
+﻿Bloque,Convoluciones,Canales,Lado después de pool,Parámetros Conv
+1,2,64,112,38720
+2,2,128,56,221440
+3,3,256,28,1475328
+4,3,512,14,5899776
+5,3,512,7,7079424

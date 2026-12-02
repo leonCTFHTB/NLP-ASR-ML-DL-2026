@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-01",
+  "notebook": "4_FastText_Corregido.ipynb",
+  "execution": "passed",
+  "execution_method": "IPython InteractiveShell en proceso; celdas consecutivas en un espacio de nombres limpio",
+  "device": "cpu",
+  "main_dtype": "float32",
+  "gradient_dtype": "float64",
+  "cells": 106,
+  "code_cells": 15,
+  "error_outputs": 0,
+  "regenerated_illustrations": 20,
+  "computed_static_plots": 4,
+  "section_numbering": "4.1–4.12",
+  "figure_numbering": "4.1–4.20",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "plotly": "7.2.0"
+  },
+  "configuration": {
+    "min_n": 3,
+    "max_n": 6,
+    "bucket": 4096,
+    "radius": 2,
+    "dimension": 32,
+    "negatives": 5,
+    "noise_power": 0.5,
+    "epochs": 60,
+    "batch_size": 64,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "data": {
+    "oraciones": 8,
+    "tokens": 72,
+    "palabras": 45,
+    "pares": 240,
+    "cadenas_ngram_distintas": 588,
+    "buckets_ocupados": 550,
+    "buckets_con_colisiones": 38,
+    "filas_entrada_asignadas": 4141,
+    "radio": 2
+  },
+  "weights_bytes_fp32": 535808,
+  "numeric_example": {
+    "hidden": [
+      0.6666666666666666,
+      0.6666666666666666
+    ],
+    "positive_score": 0.6666666666666666,
+    "negative_score": 0.6666666666666666,
+    "loss": 1.4954068403708107,
+    "gradient_hidden": [
+      -0.3392436312341828,
+      0.6607563687658172
+    ],
+    "gradient_row_repeated": [
+      -0.22616242082278853,
+      0.44050424584387804
+    ],
+    "gradient_row_single": [
+      -0.11308121041139427,
+      0.22025212292193902
+    ]
+  },
+  "training": {
+    "initial_fixed_loss": 4.1588826179504395,
+    "final_fixed_loss": 1.2487337589263916,
+    "history_states": 61,
+    "untouched_input_rows": 3546,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "query_representation": "mean of active input rows"
+  },
+  "classifier_demo": {
+    "initial_loss": 0.5609968900680542,
+    "final_loss": 7.754263060633093e-05,
+    "examples": 2,
+    "training_accuracy": 1.0
+  },
+  "native_api_comparison": {
+    "executed": true,
+    "comparisons": [
+      {
+        "Palabra": "gato",
+        "IDs coinciden": true,
+        "N filas": 11,
+        "Error máximo reconstrucción": 7.450580596923828e-09
+      },
+      {
+        "Palabra": "niño",
+        "IDs coinciden": true,
+        "N filas": 11,
+        "Error máximo reconstrucción": 3.725290298461914e-09
+      },
+      {
+        "Palabra": "gatunos",
+        "IDs coinciden": true,
+        "N filas": 22,
+        "Error máximo reconstrucción": 3.725290298461914e-09
+      },
+      {
+        "Palabra": "a",
+        "IDs coinciden": true,
+        "N filas": 1,
+        "Error máximo reconstrucción": 0.0
+      },
+      {
+        "Palabra": "</s>",
+        "IDs coinciden": true,
+        "N filas": 1,
+        "Error máximo reconstrucción": 0.0
+      }
+    ],
+    "distributions": {
+      "fasttext-wheel": "0.9.2"
+    }
+  },
+  "pca_explained_fraction": 0.5752748847007751,
+  "checks": [
+    "N-gramas por posición, frontera, Unicode NFC y multiplicidad",
+    "Hash signed-int8, uint32 y coincidencia de IDs con fastText",
+    "Fila léxica separada, OOV y colisiones conservando repeticiones",
+    "Pares sin cruzar oraciones; palabras repetidas conservadas",
+    "Offsets B+1, suma y promedio, lotes B=1 y K=1",
+    "Ruido con exponente 0.5, rechazo del positivo y duplicados permitidos",
+    "SGNS estable, equivalencia con BCE de logits y pérdida inicial",
+    "Gradientes por fórmula y autograd, multiplicidad y diferencia finita",
+    "Media online ponderada y evaluación fija desde época cero",
+    "Filas nunca utilizadas sin cambios bajo weight_decay=0",
+    "Consulta con la misma media que entrenamiento, coberturas exacta y por bucket",
+    "Coseno de vector cero no definido y PCA de la selección identificada",
+    "Proyecciones firmadas por ocurrencia suman la norma compuesta",
+    "Bolsa unigram invariante al orden y contraste de bigramas",
+    "Paridad nativa en cinco consultas: extracción, IDs y promedio"
+  ],
+  "source_code_review": {
+    "version": "fasttext 0.9.3 (distribución fuente oficial)",
+    "url": "https://pypi.org/project/fasttext/0.9.3/",
+    "files": {
+      "dictionary.cc": "a147984811c7815f9e3121c5a8242025c5a74ccd788eb8d223265a0ab7f30a87",
+      "model.cc": "1019cb40ea247f7d19bb6db9277b1dd5d1cd8c5fe6e98f223e0b50eeda3e15d8",
+      "fasttext.cc": "07292cbcec567a10193e8ef2bca265fab6985025bdcfc899c807c98aeb4e4855",
+      "loss.cc": "5282fb64f6df248b39f373f323c49a83a8ad36c3bbd3cbb1dd680a4c77c09447",
+      "args.cc": "34870849cd944a2f89d6f87564b5a1ec897af415121647c8276cd47d2b673603"
+    }
+  }
+}

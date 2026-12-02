@@ -1,31 +1,38 @@
 [
   {
-    "class": "2",
-    "title": "02 · Introducción al NLP  - Parte 1 - Word2Vec",
-    "slug": "1-introduccion-al-nlp-parte-1-word2vec",
+    "class": "1",
+    "title": "01 · Fundamentos del NLP: del texto a los embeddings",
+    "slug": "fundamentos-nlp",
     "annex": "False",
-    "filename": "clase-02-1-introduccion-al-nlp-parte-1-word2vec.html"
+    "filename": "clase-01-fundamentos-nlp.html"
+  },
+  {
+    "class": "2",
+    "title": "02 · Word2Vec: aprender representaciones a partir del contexto",
+    "slug": "word2vec",
+    "annex": "False",
+    "filename": "clase-02-word2vec.html"
   },
   {
     "class": "3",
-    "title": "03 · Introducción al NLP  - Parte 2 - GloVe",
-    "slug": "1-introduccion-al-nlp-parte-2-glove",
+    "title": "03 · GloVe: de las coocurrencias a la geometría aprendida",
+    "slug": "glove",
     "annex": "False",
-    "filename": "clase-03-1-introduccion-al-nlp-parte-2-glove.html"
+    "filename": "clase-03-glove.html"
   },
   {
     "class": "4",
-    "title": "04 · Introducción al NLP  - Parte 3 - FastText",
-    "slug": "1-introduccion-al-nlp-parte-3-fasttext",
+    "title": "04 · fastText: composición subléxica, entrenamiento y límites de las palabras nuevas",
+    "slug": "fasttext",
     "annex": "False",
-    "filename": "clase-04-1-introduccion-al-nlp-parte-3-fasttext.html"
+    "filename": "clase-04-fasttext.html"
   },
   {
     "class": "5",
-    "title": "05 · Redes Convolucionales - V2",
-    "slug": "1-2-redes-convolucionales-v2",
+    "title": "05 · Redes convolucionales: del vecindario local a una predicción verificable",
+    "slug": "redes-convolucionales",
     "annex": "False",
-    "filename": "clase-05-1-2-redes-convolucionales-v2.html"
+    "filename": "clase-05-redes-convolucionales.html"
   },
   {
     "class": "5",
@@ -40,13 +47,6 @@
     "slug": "1-1-redes-convolucionales-teoria-simplificada",
     "annex": "True",
     "filename": "clase-05-1-1-redes-convolucionales-teoria-simplificada.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Redes Convolucionales - V2",
-    "slug": "1-2-redes-convolucionales-v2",
-    "annex": "True",
-    "filename": "clase-05-1-2-redes-convolucionales-v2-recurso-2.html"
   },
   {
     "class": "5",

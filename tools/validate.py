@@ -22,7 +22,8 @@ for p,s in soups.items():
     if 'UPATECO' in text.upper() and not protected:errors.append([str(p),'institutional name'])
     if s.select('.math-fallback'):errors.append([str(p),'math fallback'])
     formulas+=len(s.find_all('math'));images+=len(s.find_all('img'))
-    if not p.is_relative_to(docs/'assets') and not s.h1:errors.append([str(p),'missing h1'])
+    auxiliary=p.is_relative_to(docs/'assets') or p.is_relative_to(docs/'materiales')
+    if not auxiliary and not s.h1:errors.append([str(p),'missing h1'])
     for v in s.select('video[data-video-parts]'):
         for part in v['data-video-parts'].split('|'):
             if not available((p.parent/part).resolve()):errors.append([str(p),part,'missing video part'])
@@ -76,4 +77,5 @@ errors.extend(numbering_errors)
 result={'html_pages':len(files),'notebook_pages':len(catalog),'class_redirects':sum(bool(s.find('meta',attrs={'name':'class-redirect'})) for s in soups.values()),'formula_instances':formulas,'image_instances':images,'class_numbering_verified':not numbering_errors,'errors':errors,'external_media':external,'original_yolo26_anchor_warnings':inherited,'python_training_executed':False}
 (root/'reports/validacion.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
 print(json.dumps(result,indent=2,ensure_ascii=False));sys.exit(bool(errors))
+
 

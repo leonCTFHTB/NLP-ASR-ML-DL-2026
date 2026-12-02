@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-01",
+  "notebook": "2_Word2Vec_Corregido.ipynb",
+  "cells": 127,
+  "code_cells": 15,
+  "error_outputs": 0,
+  "execution": "passed",
+  "execution_method": "IPython InteractiveShell en proceso; celdas consecutivas en un espacio de nombres limpio",
+  "small_examples_device": "cpu",
+  "real_sgns_device": "cpu",
+  "figures": 30,
+  "figure_numbering": "2.1–2.30",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "plotly": "7.2.0",
+    "nltk": "3.10.4"
+  },
+  "toy_skipgram": {
+    "initial_loss": 2.0876009464263916,
+    "final_loss": 0.8825340270996094,
+    "history_shape": [
+      181,
+      8,
+      2
+    ],
+    "observed_pairs": 16
+  },
+  "toy_cbow": {
+    "initial_loss": 2.0988595485687256,
+    "final_loss": 0.027481507509946823,
+    "history_shape": [
+      181,
+      8,
+      2
+    ]
+  },
+  "real_data": {
+    "archivos_train_seleccionados": 25,
+    "archivos_reserva_seleccionados": 5,
+    "oraciones_train": 194,
+    "oraciones_reserva": 49,
+    "tokens_train_filtrados": 5567,
+    "entradas_vocabulario_con_UNK": 622,
+    "pares_observados_utilizados": 9785,
+    "radio_maximo": 2,
+    "ventana_dinamica": true,
+    "tasa_OOV_reserva": 0.37300613496932516,
+    "sha256_corpus": "ae5b12898039e51911ae16d25c4822cb92adcfc034a2e12b57676d21d3c94884"
+  },
+  "real_sgns": {
+    "fixed_training_evaluation": [
+      {
+        "Época": 0,
+        "SGNS fijo (train)": 4.1588826179504395
+      },
+      {
+        "Época": 1,
+        "SGNS fijo (train)": 2.8244476318359375
+      },
+      {
+        "Época": 2,
+        "SGNS fijo (train)": 2.5508174896240234
+      },
+      {
+        "Época": 3,
+        "SGNS fijo (train)": 2.476757049560547
+      }
+    ],
+    "elapsed_seconds": 0.09095271299975138,
+    "dimension": 32,
+    "negative_samples": 5,
+    "batch_size": 256,
+    "epochs": 3,
+    "input_ids_observed": 621,
+    "positive_output_ids_observed": 621
+  },
+  "checks": [
+    "Códigos one-hot y cosenos, incluido vector cero",
+    "Ventanas por posición, bordes y límites de oración",
+    "Gradientes de entrada/salida y diferencia finita",
+    "Época cero, estados finales y controles de animación",
+    "Transformación de tablas que conserva logits y cambia cosenos",
+    "SGNS: B=1,K=1, tabla actualizada y distribución de ruido",
+    "CESS-ESP: checksum, partición por archivos y vocabulario solo de train",
+    "Entrenamiento sobre pares del corpus real",
+    "CBOW: regla de la cadena y acumulación por ID repetido",
+    "Padding, invariancia al orden y rechazo de contexto vacío",
+    "Equivalencia SGNS con suma de BCEWithLogits por par"
+  ]
+}

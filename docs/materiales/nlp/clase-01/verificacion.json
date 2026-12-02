@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "notebook": "1_Introduccion_NLP_Bases_Corregido.ipynb",
+  "cells": 115,
+  "code_cells": 10,
+  "error_outputs": 0,
+  "execution": "passed",
+  "execution_method": "IPython InteractiveShell en proceso, celdas consecutivas en un espacio de nombres limpio",
+  "device": "CPU",
+  "images": 25,
+  "checks": [
+    "NFC y conservación de distinciones",
+    "Conteos solapados y fusiones sin solapamiento",
+    "Traza BPE y parada por agotamiento",
+    "Contraejemplo frente a prefijo más largo",
+    "Reconstrucción de 63 cadenas cubiertas",
+    "Error de alfabeto no cubierto",
+    "Cobertura y reconstrucción ByteLevel",
+    "Alineación de tokens lingüísticos",
+    "IDs y formas de tensores",
+    "Lookup y repetición de ID",
+    "Acumulación numérica de gradientes",
+    "Bytes, MB y MiB",
+    "Funciones gráficas con datos y etiquetas distintos"
+  ],
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "tokenizers": "0.23.3",
+    "nltk": "3.10.4",
+    "spacy": "3.8.18",
+    "es_core_news_sm": "3.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "plotly": "7.2.0"
+  }
+}

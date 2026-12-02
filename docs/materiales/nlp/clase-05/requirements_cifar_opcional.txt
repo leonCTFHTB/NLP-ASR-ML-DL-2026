@@ -1,0 +1,2 @@
+# Instalar torchvision compatible con torch y su variante CPU/CUDA.
+torchvision>=0.20,<1

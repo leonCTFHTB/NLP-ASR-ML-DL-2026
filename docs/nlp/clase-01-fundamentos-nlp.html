@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Portafolio docente de Jacobo León Juárez. Notebooks de NLP y reconocimiento del habla, con teoría, código y visualizaciones." name="description"/><title>01 · Fundamentos del NLP: del texto a los embeddings · Jacobo León Juárez</title><link href="../assets/site.css?v=ffcf357abe62" rel="stylesheet"/><link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/></head><body><a class="skip" href="#contenido">Saltar al contenido</a><div class="progress"></div><button aria-controls="library-nav" aria-expanded="false" id="menu">☰ Índice</button><aside id="library-nav"><a class="brand" href="../index.html">PORTAFOLIO DOCENTE</a><h2>Inteligencia artificial<br/><span>Teoría, código<br/>y práctica</span></h2><p class="note">Jacobo León Juárez · 2026</p><a class="search-link" href="../index.html#buscar">⌕ Buscar en el libro</a><nav aria-label="Clases"><details class="subject-group" data-subject="nlp" open=""><summary>NLP y ASR</summary><details class="chapter" open=""><summary>01 · Fundamentos del NLP: del texto a los embeddings</summary><a aria-current="page" class="active" href="../nlp/clase-01-fundamentos-nlp.html">01 · Fundamentos del NLP: del texto a los embeddings</a></details><details class="chapter"><summary>02 · Word2Vec: aprender representaciones a partir del contexto</summary><a class="" href="../nlp/clase-02-word2vec.html">02 · Word2Vec: aprender representaciones a partir del contexto</a></details><details class="chapter"><summary>03 · GloVe: de las coocurrencias a la geometría aprendida</summary><a class="" href="../nlp/clase-03-glove.html">03 · GloVe: de las coocurrencias a la geometría aprendida</a></details><details class="chapter"><summary>04 · fastText: composición subléxica, entrenamiento y límites de las palabras nuevas</summary><a class="" href="../nlp/clase-04-fasttext.html">04 · fastText: composición subléxica, entrenamiento y límites de las palabras nuevas</a></details><details class="chapter"><summary>05 · Redes convolucionales: del vecindario local a una predicción verificable</summary><a class="" href="../nlp/clase-05-redes-convolucionales.html">05 · Redes convolucionales: del vecindario local a una predicción verificable</a><a class="" href="../nlp/clase-05-1-cnn-teoria-completa.html">05 · CNN - Teoría Completa</a><a class="" href="../nlp/clase-05-1-1-redes-convolucionales-teoria-simplificada.html">05 · Redes Convolucionales Teoría Simplificada</a><a class="" href="../nlp/clase-05-2-mecanismos-de-atencion.html">05 · Mecanismos de Atención</a><a class="" href="../nlp/clase-05-3-vision-por-computadora-cnns.html">05 · Visión Por Computadora - CNNs</a><a class="" href="../nlp/clase-05-3-1-vision-por-computadora-introduccion.html">05 · Visión Por Computadora - Introducción</a><a class="" href="../nlp/clase-05-3-2-vision-por-computadora-r-cnns.html">05 · Visión Por Computadora - R-CNNs</a><a class="" href="../nlp/clase-05-3-3-vision-por-computadora-yolov3.html">05 · Visión por Computadora - YOLOv3</a><a class="" href="../nlp/clase-05-4-transformers-y-mecanismos-de-atencion.html">05 · Transformers y Mecanismos de Atención</a><a class="" href="../nlp/clase-05-4-1-transformers-teoria-simplificada.html">05 · Transformers - Teoría Simplificada</a></details><details class="chapter" open=""><summary>06 · Mecanismos de atención · Parte 1</summary><a class="" href="../nlp/clase-06-6-mecanismos-de-atencion-parte-1-v2.html">06 · Mecanismos de Atención - Parte 1 (v2)</a><a class="" href="../nlp/clase-06-6-mecanismos-de-atencion-parte-2-v2.html">06 · Mecanismos de Atención - Parte 2 (v2)</a></details><details class="chapter"><summary>07 · Mecanismos de atención · Parte 2</summary><a class="" href="../nlp/clase-07-6-mecanismos-de-atencion-parte-2-v2.html">07 · Mecanismos de Atención - Parte 2 (v2)</a></details><details class="chapter"><summary>08 · Mecanismos de atención · Parte 3</summary><a class="" href="../nlp/clase-08-6-mecanismos-de-atencion-parte-3-v2.html">08 · Mecanismos de Atención - Parte 3 (v2)</a></details><details class="chapter"><summary>09 · Mecanismos de atención · Parte 4</summary><a class="" href="../nlp/clase-09-6-mecanismos-de-atencion-parte-4-v2.html">09 · Mecanismos de Atención - Parte 4 (v2)</a><a class="" href="../nlp/clase-09-6-1-transformers-teoria-simplificada.html">09 · Transformers - Teoría Simplificada</a></details><details class="chapter"><summary>10 · Introducción a Transformers · Parte 1</summary><a class="" href="../nlp/clase-10-10-transformers-teoria-simplificada.html">10 · Transformers - Teoría Simplificada</a></details><details class="chapter"><summary>11 · Introducción a Transformers · Parte 2</summary><a class="" href="../nlp/clase-11-clase-12-transformers-teoria-simplificada.html">11 · Transformers - Teoría Simplificada</a></details><details class="chapter"><summary>12 · GPT y codificación posicional · Parte 1</summary><a class="" href="../nlp/clase-12-11-positional-encoding-pe-y-gpt-parte-1.html">12 · Positional Encoding (PE) y GPT - Parte 1</a></details><details class="chapter"><summary>13 · GPT y RoPE · Parte 2</summary><a class="" href="../nlp/clase-13-13-introduccion-a-gpt-rope-parte-2.html">13 · Introducción a GPT - RoPE - Parte 2</a></details><details class="chapter"><summary>14 · Introducción a ASR · Parte 1</summary><a class="" href="../nlp/clase-14-14-inotroduccion-a-asr-parte-1.html">14 · Introducción a ASR - Parte 1</a><a class="" href="../nlp/clase-14-attentioncnn-ser-01.html">14 · Reconocimiento de emociones · AttentionCNN <small>Complemento</small></a><a class="" href="../nlp/clase-14-1-2-speaker-diarization-test.html">14 · Diarización de hablantes · Prueba <small>Complemento</small></a></details><details class="chapter"><summary>15 · Introducción a ASR · Parte 2</summary><a class="" href="../nlp/clase-15-15-introduccion-a-asr-parte-2.html">15 · Introducción a ASR - Parte 2</a></details><details class="chapter"><summary>16 · FFT Radix-2</summary><a class="" href="../nlp/clase-16-16-radix-2.html">16 · Radix-2</a></details><details class="chapter" data-whisper=""><summary>17 · Whisper</summary><a class="" href="../nlp/clase-17-whisper-datasets-entrenamiento-inferencia.html">17 · Whisper: datasets, entrenamiento e inferencia</a></details></details><details class="subject-group" data-subject="pytorch"><summary>PyTorch Intermedio</summary><details class="chapter"><summary>PT01 · Tensores y operaciones</summary><a class="" href="../pytorch/clase-01-tensores-y-operaciones.html">PT01 · PyTorch: tensores y operaciones</a></details><details class="chapter"><summary>PT02 · Arquitectura c10/ATen</summary><a class="" href="../pytorch/clase-02-arquitectura-c10-aten.html">PT02 · Arquitectura de tensores en C++: c10/ATen</a></details></details><details class="subject-group" data-subject="mla"><summary>ML Avanzado y DL</summary><details class="chapter"><summary>ML01 · Repaso de Machine Learning</summary><a class="" href="../mla/clase-01-repaso-machine-learning.html">ML01 · Repaso de Machine Learning</a></details><details class="chapter"><summary>ML02 · Gradient Boosting y XGBoost</summary><a class="" href="../mla/clase-02-gradient-boosting.html">ML02 · Gradient Boosting y XGBoost</a></details><details class="chapter"><summary>ML03 · CatBoost y modelos híbridos</summary><a class="" href="../mla/clase-03-catboost.html">ML03 · CatBoost y modelos híbridos</a></details><details class="chapter"><summary>ML04 · Feature Engineering y t-SNE</summary><a class="" href="../mla/clase-04-feature-engineering-tsne.html">ML04 · Feature Engineering y t-SNE</a></details><details class="chapter"><summary>ML05 · UMAP</summary><a class="" href="../mla/clase-05-umap.html">ML05 · UMAP</a></details><details class="chapter"><summary>ML19 · Anexo YOLO26</summary><a class="" href="../mla/clase-19-anexo-yolo26.html">ML19 · Anexo YOLO26</a></details></details></nav><div class="aside-links"><a class="" href="https://github.com/leonCTFHTB/NLP-ASR-ML-DL-2026">GitHub ↗</a><a class="" href="https://www.linkedin.com/in/lic-jacobo-leon-juarez/">LinkedIn ↗</a><a class="" href="https://app.notion.com/p/leon-ctf/Portafolio-4034120b17c880048026ec0abf21f685">Notion ↗</a></div></aside><main id="contenido"><header class="hero"><div class="eyebrow">Procesamiento del Lenguaje Natural y Reconocimiento del Habla · Clase 01</div><h1>01 · Fundamentos del NLP: del texto a los embeddings</h1><div class="toolbar"><button id="expand">Mostrar código</button><button id="collapse">Plegar código</button><button id="print">Imprimir / PDF</button><a download="" href="../materiales/nlp/clase-01/1_Introduccion_NLP_Bases_Para_GitHub.ipynb">Descargar notebook</a><a href="https://github.com/leonCTFHTB/NLP-ASR-ML-DL-2026/tree/main/docs/materiales/nlp/clase-01">Materiales de la clase ↗</a></div><details class="page-toc"><summary>En esta página</summary><a href="#seccion-0">Cómo recorrer la clase</a><a href="#seccion-1">1.1. Tokenización: elegir las unidades del texto</a><a href="#seccion-2">1.1.1. La notación: una secuencia de longitud variable</a><a href="#seccion-3">1.1.2. IDs: índices de un catálogo</a><a href="#seccion-4">1.2. Normalización: decidir qué diferencias conservar</a><a href="#seccion-5">1.2.1. Una función sobre cadenas y su relación de equivalencia</a><a href="#seccion-6">1.2.2. El conjunto cociente: agrupar por resultado</a><a href="#seccion-7">1.2.3. Del catálogo a la tabla de embeddings</a><a href="#seccion-8">1.3. Byte Pair Encoding: aprender fusiones de piezas adyacentes</a><a href="#seccion-9">1.3.1. El compromiso entre vocabulario y longitud</a><a href="#seccion-10">1.3.2. Entrenamiento: cinco decisiones que conviene distinguir</a><a href="#seccion-11">A. Alfabeto inicial y tokens especiales</a><a href="#seccion-12">B. Contar pares: las ocurrencias pueden solaparse</a><a href="#seccion-13">C. Seleccionar una fusión y resolver empates</a><a href="#seccion-14">D. Reemplazar sin solapamiento y actualizar</a><a href="#seccion-15">E. Parar y comprobar el ejemplo completo</a><a href="#seccion-16">1.3.3. Inferencia: aplicar reglas aprendidas, en su orden</a><a href="#seccion-17">1.3.4. Qué conserva una segmentación y qué aprende el modelo</a><a href="#seccion-18">1.4. Stemming y lematización: agrupar variaciones con objetivos distintos</a><a href="#seccion-19">1.4.1. Stemming: reglas sobre la forma de la palabra</a><a href="#seccion-20">1.4.2. Over-stemming: una colisión en la forma reducida</a><a href="#seccion-21">1.4.3. Lematización: estimar una forma de diccionario</a><a href="#seccion-22">1.5. Laboratorio reproducible: comprobar los contratos en Python</a><a href="#seccion-23">1.5.1. Entorno e importaciones</a><a href="#seccion-24">1.5.2. Normalización configurable y pérdidas visibles</a><a href="#seccion-25">Fundamento y contrato</a><a href="#seccion-26">Código y ejemplo comprobable</a><a href="#seccion-27">1.5.3. BPE mínimo: de los conteos a las reglas reutilizables</a><a href="#seccion-28">Qué recibe y qué devuelve cada función</a><a href="#seccion-29">1.5.4. Comparar stemming y lematización sobre los mismos tokens</a><a href="#seccion-30">1.5.5. Dos tokenizadores BPE: caracteres observados y bytes completos</a><a href="#seccion-31">1.5.6. De los IDs observados a nn.Embedding</a><a href="#seccion-32">Ejemplo numérico fijo y acumulación del gradiente</a><a href="#seccion-33">1.6. Dimensión del embedding: capacidad, arquitectura y costo</a><a href="#seccion-34">1.6.1. Qué significa d y qué no determina |V|</a><a href="#seccion-35">1.6.2. Dimensiones pequeñas y grandes: hipótesis que deben evaluarse</a><a href="#seccion-36">1.6.3. Tabla de entrada y representación contextual</a><a href="#seccion-37">1.6.4. Memoria de pesos: distinguir bytes, MB y MiB</a><a href="#seccion-38">1.6.5. Heurísticas: puntos de partida, no leyes del lenguaje</a><a href="#seccion-39">1.6.6. Alineación del hardware y restricciones del modelo</a><a href="#seccion-40">1.7. Visualización: una tabla de valores no es un mapa del significado</a><a href="#seccion-41">1.7.1. Leer ejes antes de interpretar colores o alturas</a><a href="#seccion-42">1.7.2. Mapa de calor y superficie interactiva</a><a href="#seccion-43">1.7.3. Comprobaciones integradas y contraejemplos</a><a href="#seccion-44">1.8. Fuentes, alcance y verificación</a><a href="#seccion-45">1.8.1. Fuentes primarias por concepto</a><a href="#seccion-46">1.8.2. Material complementario conservado</a><a href="#seccion-47">1.8.3. Qué se comprueba y qué queda fuera del laboratorio</a></details></header><section class="cell" data-notebook-cell="0">
+<blockquote>
+<p><strong>Antes de entrenar una red necesitamos decidir qué unidades del texto vamos a representar, cómo las identificaremos y qué información queremos conservar.</strong></p>
+</blockquote>
+<p>Imaginemos que queremos procesar «El gato duerme». Podemos reconocer palabras, separar caracteres o utilizar piezas más pequeñas que una palabra. Después necesitamos un catálogo que asocie cada pieza con un identificador. Una tabla de embeddings permite consultar un vector para cada uno de esos identificadores. <strong>Son decisiones y operaciones diferentes: segmentar, indexar, consultar una tabla y aprender sus valores.</strong></p>
+<p>En esta clase vamos a seguir esas representaciones con ejemplos que pueden comprobarse a mano y ejecutarse en Python. Veremos qué transforma cada etapa, qué forma tiene su salida y qué afirmaciones todavía no podemos hacer sobre ella. El laboratorio crea tablas pequeñas; no entrena un modelo de lenguaje ni pretende demostrar que sus vectores iniciales tengan significado aprendido.</p>
+</section>
+<section class="cell" data-notebook-cell="1"><p><img alt="Figura 1.1" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z1.png"/></p>
+<p><em>Figura 1.1. Del texto a una representación numérica. Los IDs 2, 5 y 8 pertenecen a un catálogo ilustrativo; los IDs del tokenizador entrenado se muestran al ejecutar el laboratorio.</em></p>
+</section>
+<section class="cell" data-notebook-cell="2"><p>La analogía del catálogo nos ayuda a separar dos preguntas. <strong>El ID responde «¿qué entrada consulto?»; el vector responde «¿qué valores tiene esa entrada?»</strong> Cambiar el número de catálogo no cambia por sí solo el significado de una palabra. Tampoco basta con crear una tabla para que sus valores describan relaciones lingüísticas: esas relaciones dependen del entrenamiento, los datos y el objetivo.</p>
+</section>
+<section class="cell" data-notebook-cell="3"><h2 id="seccion-0"><strong>Cómo recorrer la clase</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Pregunta que organiza el recorrido</th>
+<th>Evidencia que vamos a producir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1. Tokenización</td>
+<td>¿Qué unidades componen la secuencia?</td>
+<td>Tokens y una notación con longitud variable</td>
+</tr>
+<tr>
+<td>1.2. Normalización</td>
+<td>¿Qué diferencias conservamos?</td>
+<td>Ejemplos Unicode y transformaciones con pérdida</td>
+</tr>
+<tr>
+<td>1.3. BPE</td>
+<td>¿Cómo se aprenden y aplican las fusiones?</td>
+<td>Conteos, reglas ordenadas y una entrada nueva</td>
+</tr>
+<tr>
+<td>1.4. Stemming y lematización</td>
+<td>¿Qué variaciones queremos agrupar?</td>
+<td>Una comparación lingüística sin garantías excesivas</td>
+</tr>
+<tr>
+<td>1.5. Laboratorio</td>
+<td>¿Coinciden la explicación y el código?</td>
+<td>Tablas, tensores y comprobaciones ejecutables</td>
+</tr>
+<tr>
+<td>1.6. Dimensión y memoria</td>
+<td>¿Qué cambia cuando modificamos d?</td>
+<td>Parámetros, bytes y criterios de elección</td>
+</tr>
+<tr>
+<td>1.7. Visualización</td>
+<td>¿Qué representa cada eje del gráfico?</td>
+<td>Un mapa de calor y una superficie interactiva</td>
+</tr>
+<tr>
+<td>1.8. Fuentes y alcance</td>
+<td>¿Dónde consultar cada concepto?</td>
+<td>Referencias primarias y registro de verificación</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="cell" data-notebook-cell="4"><h2 id="seccion-1"><strong>1.1. Tokenización: elegir las unidades del texto</strong></h2>
+<p>La <strong>tokenización</strong> produce una secuencia ordenada de unidades llamadas tokens. Esas unidades pueden corresponder a palabras, signos, caracteres, bytes o subpalabras, según el sistema. El texto escrito ya es una secuencia discreta; no se transforma aquí un supuesto espacio continuo de comunicación en uno discreto.</p>
+</section>
+<section class="cell" data-notebook-cell="5"><p><img alt="Figura 1.2" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z2.png"/></p>
+<p><em>Figura 1.2. Distintas unidades para un mismo texto. La división ga · to es ilustrativa, no la salida atribuida a un tokenizador preentrenado. Los bytes C3 A1 corresponden a á en UTF-8.</em></p>
+</section>
+<section class="cell" data-notebook-cell="6"><p>La palabra «gato» permite comparar tres elecciones sencillas: una ficha <code>gato</code>, cuatro fichas <code>g</code>, <code>a</code>, <code>t</code>, <code>o</code>, o dos fichas ilustrativas <code>ga</code>, <code>to</code>. Cada elección modifica la longitud de la secuencia y el catálogo necesario para representarla. <strong>Representar caracteres no impide aprender morfología o semántica.</strong> Puede exigir secuencias más largas y otra arquitectura, pero no destruye automáticamente la estructura lingüística.</p>
+<p>Una subpalabra tampoco tiene que coincidir con una raíz, un prefijo o un sufijo. Su forma depende del procedimiento y de los datos con los que se ajustó el tokenizador. BPE, WordPiece y Unigram son algoritmos diferentes; no conviene usar sus nombres como sinónimos. En particular, fastText utiliza n-gramas de caracteres para construir representaciones, y no debe presentarse como si fuera el mismo procedimiento que BPE. Véanse <a href="#fuente-r1">R1</a>, <a href="#fuente-r2">R2</a> y <a href="#fuente-r3">R3</a>.</p>
+</section>
+<section class="cell" data-notebook-cell="7"><h3 id="seccion-2"><strong>1.1.1. La notación: una secuencia de longitud variable</strong></h3>
+<p>Sea <math aria-label="\Sigma" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Σ</mi></mrow></math> el alfabeto elegido y <math aria-label="\Sigma^*" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>Σ</mi><mo>*</mo></msup></mrow></math> el conjunto de cadenas finitas sobre ese alfabeto, incluida la cadena vacía. Para un vocabulario <math aria-label="V" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi></mrow></math>, podemos describir la etapa de segmentación como:</p>
+<p><math aria-label="\mathcal{T}:\Sigma^*\longrightarrow V^*,\qquad
+\mathcal{T}(S)=(t_1,\ldots,t_{M(S)})." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒯</mi><mi>:</mi><msup><mi>Σ</mi><mo>*</mo></msup><mi>⟶</mi><msup><mi>V</mi><mo>*</mo></msup><mo>,</mo><mspace width="2em"></mspace><mi>𝒯</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">)</mo><mo>.</mo></mrow></math></p>
+<p>Aquí <math aria-label="V^*=\bigcup_{m\geq0}V^m" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>V</mi><mo>*</mo></msup><mo>=</mo><msub><mo>⋃</mo><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow></msub><msup><mi>V</mi><mi>m</mi></msup></mrow></math> expresa que la cantidad de tokens depende de la entrada. <strong><math aria-label="M" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math> no es una constante válida para cualquier texto.</strong> Esta descripción simplifica un tokenizador real, que también puede normalizar, presegmentar, agregar tokens especiales y proporcionar offsets. En BPE de bytes, los símbolos internos representan bytes y no necesariamente subcadenas Unicode legibles por separado.</p>
+<p>Los offsets indican qué fragmento de la entrada se asocia con un token. No justifican imponer una única fórmula de cobertura para cualquier biblioteca: los espacios, los tokens especiales y las transformaciones del normalizador requieren contratos específicos. En el laboratorio inspeccionaremos los offsets que devuelve la implementación utilizada.</p>
+</section>
+<section class="cell" data-notebook-cell="8"><h3 id="seccion-3"><strong>1.1.2. IDs: índices de un catálogo</strong></h3>
+<p>Si el vocabulario tiene <math aria-label="|V|" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo></mrow></math> entradas diferentes, su indexación puede definirse como una biyección:</p>
+<p><math aria-label="\phi:V\longleftrightarrow\{0,1,\ldots,|V|-1\}." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϕ</mi><mi>:</mi><mi>V</mi><mi>⟷</mi><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo><mo>−</mo><mn>1</mn><mo stretchy="false">}</mo><mo>.</mo></mrow></math></p>
+<p>Esta biyección describe <strong>la correspondencia entre entradas y IDs dentro de ese catálogo</strong>. No convierte en biyectivo todo el procesamiento del texto: dos entradas pueden normalizarse a la misma forma, o una pieza no cubierta puede terminar como <code>[UNK]</code>. Los IDs tampoco son direcciones físicas de memoria. Son enteros que una operación utiliza para seleccionar filas.</p>
+</section>
+<section class="cell" data-notebook-cell="9"><h2 id="seccion-4"><strong>1.2. Normalización: decidir qué diferencias conservar</strong></h2>
+<p>Dos cadenas pueden verse iguales y tener distinta secuencia de puntos de código. Por ejemplo, <code>é</code> puede estar representada como un punto de código precompuesto o como <code>e</code> seguido de una marca combinante. Las formas de normalización Unicode permiten tratar esas diferencias de codificación de manera definida. <strong>Normalizar Unicode no equivale a borrar tildes, convertir todo a minúsculas ni eliminar puntuación.</strong> <a href="#fuente-r4">R4</a></p>
+</section>
+<section class="cell" data-notebook-cell="10"><p><img alt="Figura 1.3" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z3.png"/></p>
+<p><em>Figura 1.3. NFC y una transformación agresiva producen resultados diferentes. Al quitar todas las marcas Mn también se pierde la marca que distingue ñ de n.</em></p>
+</section>
+<section class="cell" data-notebook-cell="11"><p>La frase «Él pagó el año pasado» muestra por qué importa la elección. Suprimir marcas puede convertir <code>Él</code> en <code>El</code>, <code>pagó</code> en <code>pago</code> y <code>año</code> en <code>ano</code>. Pasar además a minúsculas produce <code>el pago el ano pasado</code>. No estamos retirando únicamente ruido: también podemos eliminar distinciones de significado, categoría o identidad. En la figura, Él → el pierde tanto la mayúscula como la tilde que distingue pronombre y artículo.</p>
+<blockquote>
+<p><strong>Con un modelo preentrenado usamos la política de su tokenizador. Con un sistema propio evaluamos qué transformaciones ayudan a la tarea y cuáles eliminan evidencia útil.</strong></p>
+</blockquote>
+</section>
+<section class="cell" data-notebook-cell="12"><h3 id="seccion-5"><strong>1.2.1. Una función sobre cadenas y su relación de equivalencia</strong></h3>
+<p>Podemos representar una política determinista de normalización como <math aria-label="\mathcal{N}:\Sigma^*\rightarrow\Sigma^*" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒩</mi><mi>:</mi><msup><mi>Σ</mi><mo>*</mo></msup><mo>→</mo><msup><mi>Σ</mi><mo>*</mo></msup></mrow></math>. Tener el mismo dominio y codominio la convierte en una aplicación de ese conjunto en sí mismo. Llamarla «endomorfismo» requeriría precisar una estructura y qué operaciones preserva; no necesitamos esa suposición para analizar el preprocesamiento.</p>
+<p>La igualdad de salidas induce la relación:</p>
+<p><math aria-label="s\sim_{\mathcal{N}}t\quad\Longleftrightarrow\quad\mathcal{N}(s)=\mathcal{N}(t)." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi><msub><mi>~</mi><mrow><mi>𝒩</mi></mrow></msub><mi>t</mi><mspace width="1em"></mspace><mi>⟺</mi><mspace width="1em"></mspace><mi>𝒩</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>𝒩</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math></p>
+<p>Es reflexiva porque cada salida es igual a sí misma; simétrica porque la igualdad puede leerse en ambos sentidos; y transitiva porque dos igualdades encadenadas mantienen la misma salida. <strong>Esta equivalencia es respecto de una función, no una prueba de equivalencia semántica.</strong></p>
+</section>
+<section class="cell" data-notebook-cell="13"><p><img alt="Figura 1.4" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z4.png"/></p>
+<p><em>Figura 1.4. Clasificación según N(s) = NFC(s).lower(). La tilde de gató se conserva; esa cadena no pertenece a la misma clase que gato bajo esta política.</em></p>
+</section>
+<section class="cell" data-notebook-cell="14"><h3 id="seccion-6"><strong>1.2.2. El conjunto cociente: agrupar por resultado</strong></h3>
+<p>La clase de una cadena <math aria-label="t" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math> es <math aria-label="[t]_{\mathcal{N}}=\{s:\mathcal{N}(s)=\mathcal{N}(t)\}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">[</mo><mi>t</mi><msub><mo stretchy="false">]</mo><mrow><mi>𝒩</mi></mrow></msub><mo>=</mo><mo stretchy="false">{</mo><mi>s</mi><mi>:</mi><mi>𝒩</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>𝒩</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></math>. El conjunto <math aria-label="\Sigma^*/\sim_{\mathcal{N}}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>Σ</mi><mo>*</mo></msup><mo>/</mo><msub><mi>~</mi><mrow><mi>𝒩</mi></mrow></msub></mrow></math> reúne todas esas clases. Con la política de la figura, <code>GATO</code>, <code>GaTo</code> y <code>gato</code> tienen la misma salida. <code>gató</code> conserva su acento y queda fuera de esa clase. La lista mostrada contiene ejemplos de miembros, no una enumeración exhaustiva de la clase.</p>
+<p>La imagen de <math aria-label="\mathcal{N}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒩</mi></mrow></math> puede identificar esas clases por sus salidas. Si además queremos que aplicar de nuevo la normalización no cambie el resultado, pedimos idempotencia: <math aria-label="\mathcal{N}(\mathcal{N}(s))=\mathcal{N}(s)" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒩</mi><mo stretchy="false">(</mo><mi>𝒩</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>𝒩</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math>. No toda transformación arbitraria sobre cadenas satisface esa propiedad.</p>
+</section>
+<section class="cell" data-notebook-cell="15"><h3 id="seccion-7"><strong>1.2.3. Del catálogo a la tabla de embeddings</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="16"><p><img alt="Figura 1.5" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z5.png"/></p>
+<p><em>Figura 1.5. La segmentación, la indexación y el lookup cumplen funciones distintas. M cuenta tokens de la secuencia; |V| cuenta entradas del catálogo; d cuenta componentes de cada vector.</em></p>
+</section>
+<section class="cell" data-notebook-cell="17"><p>Una tabla de embeddings tiene pesos <math aria-label="E\in\mathbb{R}^{|V|\times d}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo><mo>×</mo><mi>d</mi></mrow></msup></mrow></math>. Si los IDs son <math aria-label="(i_1,\ldots,i_M)" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><msub><mi>i</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>i</mi><mi>M</mi></msub><mo stretchy="false">)</mo></mrow></math>, la consulta produce:</p>
+<p><math aria-label="H_j=E_{i_j,:},\qquad H\in\mathbb{R}^{M\times d}." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>H</mi><mi>j</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><msub><mi>i</mi><mi>j</mi></msub><mo>,</mo><mi>:</mi></mrow></msub><mo>,</mo><mspace width="2em"></mspace><mi>H</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>M</mi><mo>×</mo><mi>d</mi></mrow></msup><mo>.</mo></mrow></math></p>
+<p>La operación selecciona filas. Un mismo ID consulta la misma fila de esta tabla mientras sus pesos no cambien. Los vectores de una tabla inicializada al azar todavía no justifican interpretar cercanía como semejanza lingüística. Tampoco existe una obligación de que dos entradas distintas tengan vectores ortogonales: esa propiedad corresponde, por ejemplo, a códigos one-hot distintos, no a embeddings densos en general. <a href="#fuente-r5">R5</a></p>
+</section>
+<section class="cell" data-notebook-cell="18"><h2 id="seccion-8"><strong>1.3. Byte Pair Encoding: aprender fusiones de piezas adyacentes</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="19"><h3 id="seccion-9"><strong>1.3.1. El compromiso entre vocabulario y longitud</strong></h3>
+<p>Una tokenización por palabras puede producir pocas piezas por oración, pero necesita representar muchas formas distintas. Una tokenización por caracteres suele utilizar un alfabeto menor y secuencias más largas. Las longitudes siguen siendo finitas. Unicode no contiene solo 256 caracteres: 256 es la cantidad de valores de un byte.</p>
+</section>
+<section class="cell" data-notebook-cell="20"><p><img alt="Figura 1.6" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z6.png"/></p>
+<p><em>Figura 1.6. El vocabulario y la longitud de secuencia representan costos diferentes. La balanza es una analogía del compromiso de diseño, no un objetivo matemático que BPE resuelva globalmente.</em></p>
+</section>
+<section class="cell" data-notebook-cell="21"><p>BPE parte de unidades pequeñas y aprende fusiones frecuentes entre símbolos adyacentes. Las piezas resultantes pueden reutilizarse en palabras no vistas. El procedimiento original de adaptación a NLP está documentado por Sennrich, Haddow y Birch; las bibliotecas modernas añaden decisiones sobre normalización, presegmentación y cobertura del alfabeto. <a href="#fuente-r1">R1</a></p>
+</section>
+<section class="cell" data-notebook-cell="22"><h3 id="seccion-10"><strong>1.3.2. Entrenamiento: cinco decisiones que conviene distinguir</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="23"><h4 id="seccion-11"><strong>A. Alfabeto inicial y tokens especiales</strong></h4>
+<p>En el ejemplo didáctico, el corpus contiene dos piezas idénticas: <code>aaab</code>, <code>aaab</code>. Comenzamos con <math aria-label="V_0=\{a,b\}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">}</mo></mrow></math> y dos secuencias <code>a · a · a · b</code>. No cruzamos entre piezas, no agregamos fin de palabra y no añadimos tokens especiales al texto.</p>
+</section>
+<section class="cell" data-notebook-cell="24"><p><img alt="Figura 1.7" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z7.png"/></p>
+<p><em>Figura 1.7. El alfabeto de caracteres y los tokens especiales son decisiones separadas. Un alfabeto completo de bytes ofrece una cobertura distinta del alfabeto observado de caracteres.</em></p>
+</section>
+<section class="cell" data-notebook-cell="25"><p>Una implementación puede reservar <code>[PAD]</code>, <code>[UNK]</code> u otros símbolos. Reservar sus IDs no implica insertarlos en cada entrada. También puede usar un marcador de fin de palabra o una presegmentación particular. Estas decisiones forman parte del contrato del tokenizador y deben mantenerse al aplicar las fusiones.</p>
+</section>
+<section class="cell" data-notebook-cell="26"><h4 id="seccion-12"><strong>B. Contar pares: las ocurrencias pueden solaparse</strong></h4>
+<p>Para las secuencias actuales <math aria-label="s^{(n,k)}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>s</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup></mrow></math>, definimos:</p>
+<p><math aria-label="f_k(a,b)=\sum_n\sum_{j=1}^{|s^{(n,k)}|-1}
+\mathbf{1}\!\left[(s_j^{(n,k)},s_{j+1}^{(n,k)})=(a,b)\right]." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo stretchy="false">|</mo><msup><mi>s</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">|</mo><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mspace width="negativethinmathspace"></mspace><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mo stretchy="false">(</mo><msubsup><mi>s</mi><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>s</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mo>.</mo></mrow></math></p>
+</section>
+<section class="cell" data-notebook-cell="27"><p><img alt="Figura 1.8" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z8.png"/></p>
+<p><em>Figura 1.8. Conteo exacto en aaab repetida dos veces: (a,a) aparece cuatro veces y (a,b), dos. Los enlaces 1–2 y 2–3 comparten una posición.</em></p>
+</section>
+<section class="cell" data-notebook-cell="28"><p>En cada <code>aaab</code>, el par <code>(a,a)</code> aparece en las posiciones 1–2 y 2–3. Como la pieza se repite dos veces, contamos cuatro apariciones. <strong>Eso no significa que podamos reemplazar cuatro pares independientes.</strong> La etapa de reemplazo necesita resolver los solapamientos.</p>
+</section>
+<section class="cell" data-notebook-cell="29"><h4 id="seccion-13"><strong>C. Seleccionar una fusión y resolver empates</strong></h4>
+<p>Elegimos un par con frecuencia máxima. En el algoritmo de esta clase desempatamos por orden lexicográfico. Esa regla vuelve reproducible el ejemplo; otra implementación puede elegir de otra manera en un empate.</p>
+<p><math aria-label="p_k\in\operatorname*{arg\,max}_{(a,b):f_k(a,b)&gt;0} f_k(a,b)." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mi>k</mi></msub><mo>∈</mo><mo></mo><mo>*</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em"></mspace><mi>m</mi><mi>a</mi><mi>x</mi></mrow><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mi>:</mi><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow></msub><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math></p>
+</section>
+<section class="cell" data-notebook-cell="30"><p><img alt="Figura 1.9" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z9.png"/></p>
+<p><em>Figura 1.9. La primera selección favorece (a,a), con frecuencia 4 frente a 2. La frecuencia mide apariciones adyacentes, no semejanza de significado.</em></p>
+</section>
+<section class="cell" data-notebook-cell="31"><p>El entrenamiento BPE básico no es intrínsecamente estocástico cuando fijamos datos, reglas y desempates. Existen variantes como BPE-dropout que introducen aleatoriedad; no las utilizamos aquí. El carácter «voraz» significa que se toma una decisión local según el criterio actual, no que se garantice una segmentación globalmente óptima.</p>
+</section>
+<section class="cell" data-notebook-cell="32"><h4 id="seccion-14"><strong>D. Reemplazar sin solapamiento y actualizar</strong></h4>
+<p>Fusionamos de izquierda a derecha. En <code>a · a · a · b</code>, el primer par de <code>a</code> se convierte en <code>aa</code>; la tercera <code>a</code> sigue disponible como símbolo separado. Obtenemos <code>aa · a · b</code>. Después actualizamos el vocabulario y recalculamos los pares sobre las nuevas secuencias.</p>
+</section>
+<section class="cell" data-notebook-cell="33"><p><img alt="Figura 1.10" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z10.png"/></p>
+<p><em>Figura 1.10. Contar y reemplazar son operaciones distintas. Una fusión cambia qué símbolos quedan adyacentes en la siguiente iteración.</em></p>
+</section>
+<section class="cell" data-notebook-cell="34"><p>El vocabulario incorpora la concatenación elegida, y las reglas guardan el orden de aprendizaje. Para reproducir la tokenización necesitamos esas reglas, además de las entradas del vocabulario y la configuración del procesamiento.</p>
+</section>
+<section class="cell" data-notebook-cell="35"><h4 id="seccion-15"><strong>E. Parar y comprobar el ejemplo completo</strong></h4>
+<p>Puede detenerse el entrenamiento cuando se alcanza el presupuesto, se agotan los pares admisibles o no se cumple una frecuencia mínima. Un tamaño solicitado no garantiza que cualquier corpus permita producir exactamente esa cantidad de entradas. En nuestro laboratorio usamos un máximo de fusiones, no una igualdad forzada de tamaños. <a href="#fuente-r6">R6</a></p>
+</section>
+<section class="cell" data-notebook-cell="36"><p><img alt="Figura 1.11" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z11.png"/></p>
+<p><em>Figura 1.11. Traza del algoritmo didáctico. Después de la primera fusión empatan (a,b) y (aa,a); el orden lexicográfico elige (a,b).</em></p>
+</section>
+<section class="cell" data-notebook-cell="37"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Regla elegida</th>
+<th style="text-align:right">Frecuencia antes de fusionar</th>
+<th>Cada pieza después del reemplazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Sin regla</td>
+<td style="text-align:right">—</td>
+<td>a · a · a · b</td>
+</tr>
+<tr>
+<td>1</td>
+<td>(a,a) → aa</td>
+<td style="text-align:right">4</td>
+<td>aa · a · b</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(a,b) → ab</td>
+<td style="text-align:right">2</td>
+<td>aa · ab</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(aa,ab) → aaab</td>
+<td style="text-align:right">2</td>
+<td>aaab</td>
+</tr>
+</tbody>
+</table>
+<p>El vocabulario resultante es <math aria-label="\{a,b,aa,ab,aaab\}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mi>a</mi><mo>,</mo><mi>a</mi><mi>b</mi><mo>,</mo><mi>a</mi><mi>a</mi><mi>a</mi><mi>b</mi><mo stretchy="false">}</mo></mrow></math>. Los símbolos anteriores siguen formando parte del catálogo aunque no aparezcan en la representación final de este corpus diminuto. En 1.5 ejecutaremos la misma traza y comprobaremos sus valores.</p>
+</section>
+<section class="cell" data-notebook-cell="38"><h3 id="seccion-16"><strong>1.3.3. Inferencia: aplicar reglas aprendidas, en su orden</strong></h3>
+<p>Supongamos que llega <code>aab</code>. Comenzamos con <code>a · a · b</code>; la regla <code>(a,a)</code> produce <code>aa · b</code>. Las reglas siguientes no encuentran un par admisible y la secuencia termina allí. <strong>No volvemos a calcular frecuencias con el texto nuevo ni asumimos una búsqueda del prefijo más largo del vocabulario.</strong> <a href="#fuente-r2">R2</a></p>
+</section>
+<section class="cell" data-notebook-cell="39"><p><img alt="Figura 1.12" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z12.png"/></p>
+<p><em>Figura 1.12. La entrada aab utiliza reglas ya aprendidas. La cobertura de símbolos y el orden de fusión son cuestiones diferentes.</em></p>
+</section>
+<section class="cell" data-notebook-cell="40"><p>Podemos construir un contraejemplo todavía más claro. Si las reglas, en ese orden, son <code>(b,c)→bc</code> y <code>(a,b)→ab</code>, la cadena <code>abc</code> produce <code>a · bc</code>. Un procedimiento de prefijo más largo que consulte el mismo vocabulario podría elegir <code>ab · c</code>. El laboratorio ejecuta ambos y comprueba la diferencia.</p>
+<p>Un BPE de caracteres puede encontrar símbolos fuera del alfabeto y necesitar <code>[UNK]</code> u otra política. En cambio, una variante sobre un alfabeto completo de bytes, sin transformaciones con pérdida y con un decodificador compatible, puede representar cualquier cadena válida que se convierta a esos bytes. Eso resuelve la cobertura de representación; no asegura comprensión, buena predicción ni secuencias cortas para cualquier idioma. <a href="#fuente-r7">R7</a></p>
+</section>
+<section class="cell" data-notebook-cell="41"><h3 id="seccion-17"><strong>1.3.4. Qué conserva una segmentación y qué aprende el modelo</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="42"><p><img alt="Figura 1.13" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z13.png"/></p>
+<p><em>Figura 1.13. Compartir una subpalabra no obliga a que dos palabras completas tengan la misma representación. La segmentación univers · o / univers · idad es ilustrativa.</em></p>
+</section>
+<section class="cell" data-notebook-cell="43"><p>Si una reducción convierte dos palabras en la misma cadena, perdemos una distinción de forma en esa etapa. Si ambas conservan secuencias diferentes, el modelo todavía puede utilizar las piezas que las distinguen y su contexto. Esto no autoriza a afirmar que BPE preserva distancias topológicas, descubre sentidos o separa palabras según sus contextos semánticos. Su criterio de entrenamiento básico cuenta pares de símbolos; las representaciones se aprenden después mediante otro objetivo.</p>
+</section>
+<section class="cell" data-notebook-cell="44"><p><img alt="Figura 1.14" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z14.png"/></p>
+<p><em>Figura 1.14. Mapa de decisiones del preprocesamiento. Recupera una imagen presente en el ZIP original que no estaba insertada en el notebook.</em></p>
+</section>
+<section class="cell" data-notebook-cell="45"><p>La figura organiza decisiones posibles, no un pipeline obligatorio. Un buscador léxico puede evaluar una reducción morfológica; un modelo preentrenado exige respetar su tokenizador; un modelo propio permite comparar alternativas. Ajustamos el vocabulario y las fusiones con los datos de entrenamiento. La validación sirve para elegir entre configuraciones y el test se reserva para la evaluación final.</p>
+</section>
+<section class="cell" data-notebook-cell="46"><h2 id="seccion-18"><strong>1.4. Stemming y lematización: agrupar variaciones con objetivos distintos</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="47"><h3 id="seccion-19"><strong>1.4.1. Stemming: reglas sobre la forma de la palabra</strong></h3>
+<p>Un stemmer aplica reglas para producir una raíz de procesamiento. En español, Snowball define regiones y reglas de sufijos; no es simplemente «quitar una cantidad fija de letras». La salida puede ser una palabra o una forma que no pertenece al diccionario. Por eso, «no garantiza una palabra válida» no significa «siempre produce una no-palabra». <a href="#fuente-r8">R8</a></p>
+</section>
+<section class="cell" data-notebook-cell="48"><p><img alt="Figura 1.15" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z15.png"/></p>
+<p><em>Figura 1.15. Stemming y lematización se comparan por propósito y mecanismo. La velocidad y la exactitud requieren medir una implementación en datos concretos.</em></p>
+</section>
+<section class="cell" data-notebook-cell="49"><p>Podemos describir un stemmer determinista como <math aria-label="\mathcal{S}:W\rightarrow\Sigma^*" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒮</mi><mi>:</mi><mi>W</mi><mo>→</mo><msup><mi>Σ</mi><mo>*</mo></msup></mrow></math>, donde <math aria-label="W" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi></mrow></math> reúne las formas de entrada. Para «comiendo», Snowball en el entorno verificado devuelve <code>com</code>. Es una clave de agrupación, no necesariamente una raíz lingüística formal ni un lema.</p>
+</section>
+<section class="cell" data-notebook-cell="50"><h3 id="seccion-20"><strong>1.4.2. Over-stemming: una colisión en la forma reducida</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="51"><p><img alt="Figura 1.16" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z16.png"/></p>
+<p><em>Figura 1.16. Una reducción excesiva puede unir formas que la tarea necesita distinguir. El contexto de la secuencia todavía puede aportar información adicional.</em></p>
+</section>
+<section class="cell" data-notebook-cell="52"><p>El ejemplo de la figura construye una regla de recorte para mostrar el mecanismo. Además, el laboratorio consulta el Snowball real y muestra sus salidas para <code>universo</code> y <code>universidad</code>; en NLTK 3.10.4 ambas resultaron <code>univers</code>. Si nuestro sistema necesita distinguir esas palabras mediante la forma reducida aislada, esa colisión importa. No demuestra que todo modelo posterior pierda su capacidad discriminativa: también puede recibir otras palabras, caracteres o contexto.</p>
+</section>
+<section class="cell" data-notebook-cell="53"><h3 id="seccion-21"><strong>1.4.3. Lematización: estimar una forma de diccionario</strong></h3>
+<p>La lematización busca una forma canónica lingüística, como <code>comer</code> para una flexión verbal. Según la implementación, puede utilizar tablas de consulta, reglas, categoría gramatical, rasgos morfológicos o modelos aprendidos. No toda lematización exige un análisis sintáctico completo. Una descripción orientativa es <math aria-label="\mathcal{M}(w,\mathrm{POS},\mathrm{contexto})\rightarrow\widehat{\ell}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℳ</mi><mo stretchy="false">(</mo><mi>w</mi><mo>,</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">S</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi></mrow><mo stretchy="false">)</mo><mo>→</mo><mover><mrow><mi>ℓ</mi></mrow><mo>^</mo></mover></mrow></math>; los argumentos efectivamente utilizados dependen del sistema. <a href="#fuente-r9">R9</a></p>
+<p>El acento sobre <math aria-label="\widehat{\ell}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mrow><mi>ℓ</mi></mrow><mo>^</mo></mover></mrow></math> recuerda que estamos ante una estimación automática. Un modelo puede equivocarse con nombres propios, términos de dominio o palabras ambiguas. Tampoco necesitamos encadenar stemming y lematización: en el laboratorio los compararemos en paralelo sobre los mismos tokens, conservando el texto original normalizado con NFC.</p>
+</section>
+<section class="cell" data-notebook-cell="54"><h2 id="seccion-22"><strong>1.5. Laboratorio reproducible: comprobar los contratos en Python</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="55"><h3 id="seccion-23"><strong>1.5.1. Entorno e importaciones</strong></h3>
+<p>El laboratorio funciona en CPU. Las figuras explicativas están incorporadas al notebook, por lo que no dependen de una ruta personal de Google Drive. Para ejecutarlo en un entorno nuevo, instalá las dependencias del paquete y el modelo español de spaCy. En Colab se puede usar una celda con <code>%pip install tokenizers==0.23.3 nltk==3.10.4 spacy==3.8.18 plotly==7.2.0 pandas numpy</code> y, si hace falta, instalar PyTorch mediante las instrucciones oficiales adecuadas al entorno. No hace falta reemplazar el PyTorch con CUDA que Colab ya incluya.</p>
+<p>Para el modelo español, ejecutá en una celda independiente:</p>
+<pre><code class="language-python">import sys, subprocess
+subprocess.run([sys.executable, "-m", "spacy", "download", "es_core_news_sm"], check=True)
+</code></pre>
+<p>El registro adjunto especifica las versiones realmente utilizadas. Fijar una semilla ayuda a repetir una inicialización dentro de un entorno comparable, pero no garantiza resultados idénticos entre todas las versiones y dispositivos. Los IDs de un tokenizador entrenado se inspeccionan, en lugar de copiarlos como constantes de otra ejecución.</p>
+</section>
+<section class="cell" data-notebook-cell="56"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">md</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tokenizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tokenizer</span><span class="p">,</span> <span class="n">models</span><span class="p">,</span> <span class="n">trainers</span><span class="p">,</span> <span class="n">pre_tokenizers</span><span class="p">,</span> <span class="n">decoders</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.stem</span><span class="w"> </span><span class="kn">import</span> <span class="n">SnowballStemmer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+
+<span class="n">PALETA</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fondo"</span><span class="p">:</span> <span class="s2">"#10131c"</span><span class="p">,</span> <span class="s2">"panel"</span><span class="p">:</span> <span class="s2">"#1c2233"</span><span class="p">,</span> <span class="s2">"texto"</span><span class="p">:</span> <span class="s2">"#e8e7ee"</span><span class="p">,</span>
+    <span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"#A79Fe3"</span><span class="p">,</span> <span class="s2">"azul"</span><span class="p">:</span> <span class="s2">"#91b9e3"</span><span class="p">,</span> <span class="s2">"dorado"</span><span class="p">:</span> <span class="s2">"#d9c58f"</span><span class="p">,</span>
+    <span class="s2">"durazno"</span><span class="p">:</span> <span class="s2">"#d6a487"</span><span class="p">,</span> <span class="s2">"destacado"</span><span class="p">:</span> <span class="s2">"#a091e3"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">VERSIONES</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">md</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span>
+             <span class="p">(</span><span class="s2">"torch"</span><span class="p">,</span> <span class="s2">"tokenizers"</span><span class="p">,</span> <span class="s2">"nltk"</span><span class="p">,</span> <span class="s2">"spacy"</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"pandas"</span><span class="p">,</span> <span class="s2">"plotly"</span><span class="p">)}</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">VERSIONES</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Versión observada"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dispositivo de los ejemplos: CPU. No se necesita Google Drive ni GPU."</span><span class="p">)</span>
+</pre></div>
+</details><div class="output"><pre>Dispositivo de los ejemplos: CPU. No se necesita Google Drive ni GPU.
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Versión observada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>torch</th>
+<td>2.15.0+cpu</td>
+</tr>
+<tr>
+<th>tokenizers</th>
+<td>0.23.3</td>
+</tr>
+<tr>
+<th>nltk</th>
+<td>3.10.4</td>
+</tr>
+<tr>
+<th>spacy</th>
+<td>3.8.18</td>
+</tr>
+<tr>
+<th>numpy</th>
+<td>2.3.5</td>
+</tr>
+<tr>
+<th>pandas</th>
+<td>2.2.3</td>
+</tr>
+<tr>
+<th>plotly</th>
+<td>7.2.0</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="57"><h3 id="seccion-24"><strong>1.5.2. Normalización configurable y pérdidas visibles</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="58"><h4 id="seccion-25"><strong>Fundamento y contrato</strong></h4>
+<p><code>normalize_text</code> recibe una cadena y devuelve otra. Por defecto aplica NFC y conserva mayúsculas, puntuación y marcas. <code>lowercase=True</code> y <code>strip_marks=True</code> activan transformaciones adicionales de manera explícita. La segunda elimina todas las marcas de categoría <code>Mn</code> después de NFD, incluida la marca que distingue <code>ñ</code> de <code>n</code>; no debe confundirse con una política universal para el español.</p>
+</section>
+<section class="cell" data-notebook-cell="59"><h4 id="seccion-26"><strong>Código y ejemplo comprobable</strong></h4>
+</section>
+<section class="cell" data-notebook-cell="60"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">normalize_text</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">lowercase</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                   <span class="n">strip_marks</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""NFC por defecto; las transformaciones con pérdida son explícitas.</span>
+
+<span class="sd">    strip_marks elimina todas las marcas Unicode Mn, incluida la de la ñ.</span>
+<span class="sd">    No elimina puntuación ni une palabras separadas por signos.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"text debe ser una cadena"</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lowercase</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">strip_marks</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+                         <span class="k">if</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">category</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"Mn"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+
+<span class="n">ejemplos</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"café"</span><span class="p">,</span> <span class="s2">"cafe</span><span class="se">\u0301</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Él pagó el año pasado."</span><span class="p">,</span> <span class="s2">"sí / si"</span><span class="p">,</span> <span class="s2">"año / ano"</span><span class="p">]</span>
+<span class="n">tabla_normalizacion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Entrada (repr)"</span><span class="p">:</span> <span class="p">[</span><span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ejemplos</span><span class="p">],</span>
+    <span class="s2">"NFC"</span><span class="p">:</span> <span class="p">[</span><span class="n">normalize_text</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ejemplos</span><span class="p">],</span>
+    <span class="s2">"NFC + minúsculas"</span><span class="p">:</span> <span class="p">[</span><span class="n">normalize_text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ejemplos</span><span class="p">],</span>
+    <span class="s2">"Minúsculas + quitar marcas"</span><span class="p">:</span> <span class="p">[</span><span class="n">normalize_text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">strip_marks</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                                  <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ejemplos</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">tabla_normalizacion</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"café"</span><span class="p">)</span> <span class="o">==</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"cafe</span><span class="se">\u0301</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"año"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"ano"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"año"</span><span class="p">,</span> <span class="n">strip_marks</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"ano"</span>
+<span class="k">assert</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"sí"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"si"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"gató"</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">!=</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">"GATO"</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</details><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Entrada (repr)</th>
+<th>NFC</th>
+<th>NFC + minúsculas</th>
+<th>Minúsculas + quitar marcas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>'café'</td>
+<td>café</td>
+<td>café</td>
+<td>cafe</td>
+</tr>
+<tr>
+<th>1</th>
+<td>'café'</td>
+<td>café</td>
+<td>café</td>
+<td>cafe</td>
+</tr>
+<tr>
+<th>2</th>
+<td>'Él pagó el año pasado.'</td>
+<td>Él pagó el año pasado.</td>
+<td>él pagó el año pasado.</td>
+<td>el pago el ano pasado.</td>
+</tr>
+<tr>
+<th>3</th>
+<td>'sí / si'</td>
+<td>sí / si</td>
+<td>sí / si</td>
+<td>si / si</td>
+</tr>
+<tr>
+<th>4</th>
+<td>'año / ano'</td>
+<td>año / ano</td>
+<td>año / ano</td>
+<td>ano / ano</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="61"><p>La función primero valida el tipo, aplica NFC y luego ejecuta solo las opciones solicitadas. Termina con NFC para devolver una forma compuesta cuando corresponde. La tabla permite comparar <code>café</code> y <code>cafe\u0301</code>, además de observar pérdidas de distinción. Las comprobaciones verifican que NFC une las dos codificaciones de café, pero conserva diferencias como <code>año</code> / <code>ano</code> y <code>sí</code> / <code>si</code>.</p>
+<p>La función no borra puntuación ni utiliza una expresión restringida a <code>[a-z]</code>. Así evitamos eliminar letras válidas de otros alfabetos o concatenar <code>gato-perro</code> como si siempre debiera convertirse en <code>gatoperro</code>.</p>
+</section>
+<section class="cell" data-notebook-cell="62"><h3 id="seccion-27"><strong>1.5.3. BPE mínimo: de los conteos a las reglas reutilizables</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="63"><h4 id="seccion-28"><strong>Qué recibe y qué devuelve cada función</strong></h4>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Salida / decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pair_counts</code></td>
+<td>Secuencias de símbolos</td>
+<td>Frecuencias de pares adyacentes, incluso solapados</td>
+</tr>
+<tr>
+<td><code>merge_pair</code></td>
+<td>Una secuencia y un par</td>
+<td>Reemplazos sin solapamiento de izquierda a derecha</td>
+</tr>
+<tr>
+<td><code>train_toy_bpe</code></td>
+<td>Piezas repetidas del corpus</td>
+<td>Vocabulario, reglas ordenadas y traza</td>
+</tr>
+<tr>
+<td><code>encode_toy_bpe</code></td>
+<td>Texto nuevo, reglas y alfabeto</td>
+<td>Secuencia construida sin volver a entrenar</td>
+</tr>
+</tbody>
+</table>
+<p>El ejemplo se limita deliberadamente a caracteres y piezas ya separadas. No implementa toda la infraestructura de un tokenizador de producción. Esa limitación permite comprobar el conteo solapado, el reemplazo no solapado y el desempate sin ocultarlos detrás de una biblioteca.</p>
+</section>
+<section class="cell" data-notebook-cell="64"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pair_counts</span><span class="p">(</span><span class="n">sequences</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cuenta pares adyacentes; incluye apariciones solapadas."""</span>
+    <span class="k">return</span> <span class="n">Counter</span><span class="p">(</span><span class="n">pair</span> <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">sequences</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">seq</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">merge_pair</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">pair</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reemplaza el par sin solapamiento, recorriendo de izquierda a derecha."""</span>
+    <span class="n">result</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sequence</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sequence</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">sequence</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">sequence</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">pair</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sequence</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">sequence</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sequence</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train_toy_bpe</span><span class="p">(</span><span class="n">corpus</span><span class="p">,</span> <span class="n">max_merges</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">min_frequency</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""BPE de caracteres sobre piezas ya separadas; desempate lexicográfico.</span>
+
+<span class="sd">    corpus contiene cadenas no vacías; las repeticiones cuentan frecuencia.</span>
+<span class="sd">    No añade símbolos de fin de palabra ni normaliza ni cruza entre piezas.</span>
+<span class="sd">    """</span>
+    <span class="n">corpus</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">corpus</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">corpus</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">corpus</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Se necesita un corpus no vacío de cadenas no vacías"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">max_merges</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">min_frequency</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_merges &gt;= 0 y min_frequency &gt;= 1"</span><span class="p">)</span>
+    <span class="n">sequences</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">corpus</span><span class="p">]</span>
+    <span class="n">vocab</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">sequences</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">)</span>
+    <span class="n">merges</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_merges</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">pair_counts</span><span class="p">(</span><span class="n">sequences</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">counts</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="c1"># Mayor frecuencia; en empate, menor par en orden lexicográfico.</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">counts</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">p</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">counts</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">min_frequency</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">sequences</span> <span class="o">=</span> <span class="p">[</span><span class="n">merge_pair</span><span class="p">(</span><span class="n">seq</span><span class="p">,</span> <span class="n">pair</span><span class="p">)</span> <span class="k">for</span> <span class="n">seq</span> <span class="ow">in</span> <span class="n">sequences</span><span class="p">]</span>
+        <span class="n">merges</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+        <span class="n">vocab</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pair</span><span class="p">))</span>
+        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Paso"</span><span class="p">:</span> <span class="n">step</span><span class="p">,</span> <span class="s2">"Par"</span><span class="p">:</span> <span class="n">pair</span><span class="p">,</span> <span class="s2">"Frecuencia"</span><span class="p">:</span> <span class="n">counts</span><span class="p">[</span><span class="n">pair</span><span class="p">],</span>
+                        <span class="s2">"Primera pieza"</span><span class="p">:</span> <span class="s2">" · "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sequences</span><span class="p">[</span><span class="mi">0</span><span class="p">])})</span>
+    <span class="k">return</span> <span class="n">vocab</span><span class="p">,</span> <span class="n">merges</span><span class="p">,</span> <span class="n">history</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">encode_toy_bpe</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">merges</span><span class="p">,</span> <span class="n">alphabet</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Aplica las reglas aprendidas en su orden, sin recalcular frecuencias."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"text debe ser una cadena"</span><span class="p">)</span>
+    <span class="n">uncovered</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">alphabet</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">uncovered</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Caracteres fuera del alfabeto didáctico: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">uncovered</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">sequence</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">merges</span><span class="p">:</span>
+        <span class="n">sequence</span> <span class="o">=</span> <span class="n">merge_pair</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">pair</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sequence</span>
+
+<span class="n">toy_corpus</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"aaab"</span><span class="p">,</span> <span class="s2">"aaab"</span><span class="p">]</span>
+<span class="n">toy_vocab</span><span class="p">,</span> <span class="n">toy_merges</span><span class="p">,</span> <span class="n">toy_history</span> <span class="o">=</span> <span class="n">train_toy_bpe</span><span class="p">(</span><span class="n">toy_corpus</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">toy_history</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vocabulario:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">toy_vocab</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Entrada nueva aab:"</span><span class="p">,</span> <span class="n">encode_toy_bpe</span><span class="p">(</span><span class="s2">"aab"</span><span class="p">,</span> <span class="n">toy_merges</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">}))</span>
+
+<span class="k">assert</span> <span class="n">pair_counts</span><span class="p">([</span><span class="nb">tuple</span><span class="p">(</span><span class="s2">"aaab"</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="p">{(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">):</span> <span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">):</span> <span class="mi">2</span><span class="p">}</span>
+<span class="k">assert</span> <span class="n">toy_merges</span> <span class="o">==</span> <span class="p">[(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"aa"</span><span class="p">,</span> <span class="s2">"ab"</span><span class="p">)]</span>
+<span class="k">assert</span> <span class="n">toy_history</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"Primera pieza"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"aa · a · b"</span>
+<span class="k">assert</span> <span class="n">encode_toy_bpe</span><span class="p">(</span><span class="s2">"aab"</span><span class="p">,</span> <span class="n">toy_merges</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">})</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"aa"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">train_toy_bpe</span><span class="p">([</span><span class="s2">"a"</span><span class="p">],</span> <span class="n">max_merges</span><span class="o">=</span><span class="mi">99</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+</details><div class="output"><pre>Vocabulario: ['a', 'aa', 'aaab', 'ab', 'b']
+Entrada nueva aab: ('aa', 'b')
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Paso</th>
+<th>Par</th>
+<th>Frecuencia</th>
+<th>Primera pieza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>1</td>
+<td>(a, a)</td>
+<td>4</td>
+<td>aa · a · b</td>
+</tr>
+<tr>
+<th>1</th>
+<td>2</td>
+<td>(a, b)</td>
+<td>2</td>
+<td>aa · ab</td>
+</tr>
+<tr>
+<th>2</th>
+<td>3</td>
+<td>(aa, ab)</td>
+<td>2</td>
+<td>aaab</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="65"><p>La traza ejecutada debe coincidir con la tabla de 1.3.2. El contador considera las dos apariciones solapadas de <code>(a,a)</code> en cada pieza, mientras que <code>merge_pair</code> consume los dos símbolos de cada reemplazo y avanza dos posiciones. <code>encode_toy_bpe</code> recorre las reglas en el orden aprendido. Si recibe un carácter que el alfabeto no cubre, produce un error explícito: no inventa una representación ni afirma tener cobertura universal.</p>
+</section>
+<section class="cell" data-notebook-cell="66"><h3 id="seccion-29"><strong>1.5.4. Comparar stemming y lematización sobre los mismos tokens</strong></h3>
+<p>El problema de construir una tabla con dos tokenizadores distintos es que pueden separar signos y palabras de manera diferente. Aunque sus listas tengan igual longitud, no hay garantía de que cada fila se refiera al mismo fragmento. Por eso usamos un único documento de spaCy y, para cada token, añadimos su stem, lema estimado, POS y offsets.</p>
+</section>
+<section class="cell" data-notebook-cell="67"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="c1"># El modelo se instala una sola vez con: python -m spacy download es_core_news_sm</span>
+<span class="c1"># Sin el modelo, la celda se detiene con una instrucción concreta; no inventa lemas.</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">nlp_es</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"es_core_news_sm"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+        <span class="s2">"Falta es_core_news_sm. Ejecutá en otra celda:</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"import sys, subprocess</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"subprocess.run([sys.executable, '-m', 'spacy', 'download', "</span>
+        <span class="s2">"'es_core_news_sm'], check=True)"</span>
+    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<span class="n">stemmer</span> <span class="o">=</span> <span class="n">SnowballStemmer</span><span class="p">(</span><span class="s2">"spanish"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">process_linguistic_pipeline</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compara formas, stems, lemas y POS sobre LOS MISMOS tokens de spaCy."""</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">nlp_es</span><span class="p">(</span><span class="n">normalize_text</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>  <span class="c1"># Conserva tildes, ñ, puntuación y caja.</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">is_space</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"Texto"</span><span class="p">:</span> <span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s2">"Inicio"</span><span class="p">:</span> <span class="n">token</span><span class="o">.</span><span class="n">idx</span><span class="p">,</span>
+            <span class="s2">"Fin"</span><span class="p">:</span> <span class="n">token</span><span class="o">.</span><span class="n">idx</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="p">),</span>
+            <span class="s2">"Stem"</span><span class="p">:</span> <span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">is_alpha</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">"Lema estimado"</span><span class="p">:</span> <span class="n">token</span><span class="o">.</span><span class="n">lemma_</span><span class="p">,</span> <span class="s2">"POS estimado"</span><span class="p">:</span> <span class="n">token</span><span class="o">.</span><span class="n">pos_</span><span class="p">,</span>
+        <span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Texto"</span><span class="p">,</span> <span class="s2">"Inicio"</span><span class="p">,</span> <span class="s2">"Fin"</span><span class="p">,</span> <span class="s2">"Stem"</span><span class="p">,</span>
+                                       <span class="s2">"Lema estimado"</span><span class="p">,</span> <span class="s2">"POS estimado"</span><span class="p">])</span>
+
+<span class="n">sample_text</span> <span class="o">=</span> <span class="s2">"¡Los estudiantes ESTUDIABAN y comieron manzanas en la universidad!"</span>
+<span class="n">tabla_linguistica</span> <span class="o">=</span> <span class="n">process_linguistic_pipeline</span><span class="p">(</span><span class="n">sample_text</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">tabla_linguistica</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Modelo spaCy:"</span><span class="p">,</span> <span class="n">nlp_es</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">nlp_es</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"version"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Snowball real:"</span><span class="p">,</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"universo"</span><span class="p">,</span> <span class="s2">"universidad"</span><span class="p">,</span> <span class="s2">"comiendo"</span><span class="p">)})</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">sample_text</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">Inicio</span><span class="p">):</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">Fin</span><span class="p">)]</span> <span class="o">==</span> <span class="n">row</span><span class="o">.</span><span class="n">Texto</span>
+           <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">tabla_linguistica</span><span class="o">.</span><span class="n">itertuples</span><span class="p">())</span>
+</pre></div>
+</details><div class="output"><pre>Modelo spaCy: core_news_sm 3.8.0
+Snowball real: {'universo': 'univers', 'universidad': 'univers', 'comiendo': 'com'}
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Texto</th>
+<th>Inicio</th>
+<th>Fin</th>
+<th>Stem</th>
+<th>Lema estimado</th>
+<th>POS estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>¡</td>
+<td>0</td>
+<td>1</td>
+<td>None</td>
+<td>¡</td>
+<td>PUNCT</td>
+</tr>
+<tr>
+<th>1</th>
+<td>Los</td>
+<td>1</td>
+<td>4</td>
+<td>los</td>
+<td>el</td>
+<td>DET</td>
+</tr>
+<tr>
+<th>2</th>
+<td>estudiantes</td>
+<td>5</td>
+<td>16</td>
+<td>estudi</td>
+<td>estudiante</td>
+<td>NOUN</td>
+</tr>
+<tr>
+<th>3</th>
+<td>ESTUDIABAN</td>
+<td>17</td>
+<td>27</td>
+<td>estudi</td>
+<td>ESTUDIABAN</td>
+<td>PROPN</td>
+</tr>
+<tr>
+<th>4</th>
+<td>y</td>
+<td>28</td>
+<td>29</td>
+<td>y</td>
+<td>y</td>
+<td>CCONJ</td>
+</tr>
+<tr>
+<th>5</th>
+<td>comieron</td>
+<td>30</td>
+<td>38</td>
+<td>com</td>
+<td>comer</td>
+<td>VERB</td>
+</tr>
+<tr>
+<th>6</th>
+<td>manzanas</td>
+<td>39</td>
+<td>47</td>
+<td>manzan</td>
+<td>manzana</td>
+<td>NOUN</td>
+</tr>
+<tr>
+<th>7</th>
+<td>en</td>
+<td>48</td>
+<td>50</td>
+<td>en</td>
+<td>en</td>
+<td>ADP</td>
+</tr>
+<tr>
+<th>8</th>
+<td>la</td>
+<td>51</td>
+<td>53</td>
+<td>la</td>
+<td>el</td>
+<td>DET</td>
+</tr>
+<tr>
+<th>9</th>
+<td>universidad</td>
+<td>54</td>
+<td>65</td>
+<td>univers</td>
+<td>universidad</td>
+<td>NOUN</td>
+</tr>
+<tr>
+<th>10</th>
+<td>!</td>
+<td>65</td>
+<td>66</td>
+<td>None</td>
+<td>!</td>
+<td>PUNCT</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="68"><p>La comprobación de offsets reconstruye cada token desde su fragmento del texto. Los lemas y POS mostrados son predicciones del modelo indicado, no verdades garantizadas. La puntuación sigue visible; el stemming se aplica solo a tokens alfabéticos. No necesitamos descargar recursos de <code>nltk.word_tokenize</code>, porque aquí NLTK se utiliza únicamente para Snowball.</p>
+</section>
+<section class="cell" data-notebook-cell="69"><h3 id="seccion-30"><strong>1.5.5. Dos tokenizadores BPE: caracteres observados y bytes completos</strong></h3>
+<p>Entrenamos ambos tokenizadores con las tres oraciones de <code>train_texts</code>. El primero utiliza los caracteres observados y presegmentación <code>Whitespace</code>; el segundo utiliza <code>ByteLevel</code> con su alfabeto completo y un decodificador compatible. No descargamos pesos de un modelo de lenguaje ni atribuimos nuestros IDs a GPT, BERT o RoBERTa.</p>
+</section>
+<section class="cell" data-notebook-cell="70"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="n">train_texts</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"El gato juega en el jardín con el perro."</span><span class="p">,</span>
+    <span class="s2">"Los gatos y los perros son animales domésticos."</span><span class="p">,</span>
+    <span class="s2">"El perro corre felizmente en el jardín."</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">input_text</span> <span class="o">=</span> <span class="s2">"El gato corre en el jardín"</span>
+
+<span class="c1"># Dos BPE ajustados sobre train. No se necesita descargar un modelo de lenguaje.</span>
+<span class="n">char_tokenizer</span> <span class="o">=</span> <span class="n">Tokenizer</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">BPE</span><span class="p">(</span><span class="n">unk_token</span><span class="o">=</span><span class="s2">"[UNK]"</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="kc">None</span><span class="p">))</span>
+<span class="n">char_tokenizer</span><span class="o">.</span><span class="n">pre_tokenizer</span> <span class="o">=</span> <span class="n">pre_tokenizers</span><span class="o">.</span><span class="n">Whitespace</span><span class="p">()</span>
+<span class="n">char_tokenizer</span><span class="o">.</span><span class="n">train_from_iterator</span><span class="p">(</span>
+    <span class="n">train_texts</span><span class="p">,</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">trainers</span><span class="o">.</span><span class="n">BpeTrainer</span><span class="p">(</span><span class="n">vocab_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">min_frequency</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                               <span class="n">special_tokens</span><span class="o">=</span><span class="p">[</span><span class="s2">"[PAD]"</span><span class="p">,</span> <span class="s2">"[UNK]"</span><span class="p">],</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">byte_tokenizer</span> <span class="o">=</span> <span class="n">Tokenizer</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">BPE</span><span class="p">(</span><span class="n">unk_token</span><span class="o">=</span><span class="s2">"[UNK]"</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="kc">None</span><span class="p">))</span>
+<span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">pre_tokenizer</span> <span class="o">=</span> <span class="n">pre_tokenizers</span><span class="o">.</span><span class="n">ByteLevel</span><span class="p">(</span><span class="n">add_prefix_space</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">decoder</span> <span class="o">=</span> <span class="n">decoders</span><span class="o">.</span><span class="n">ByteLevel</span><span class="p">()</span>
+<span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">train_from_iterator</span><span class="p">(</span>
+    <span class="n">train_texts</span><span class="p">,</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">trainers</span><span class="o">.</span><span class="n">BpeTrainer</span><span class="p">(</span>
+        <span class="n">vocab_size</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">min_frequency</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">special_tokens</span><span class="o">=</span><span class="p">[</span><span class="s2">"[PAD]"</span><span class="p">,</span> <span class="s2">"[UNK]"</span><span class="p">],</span>
+        <span class="n">initial_alphabet</span><span class="o">=</span><span class="n">pre_tokenizers</span><span class="o">.</span><span class="n">ByteLevel</span><span class="o">.</span><span class="n">alphabet</span><span class="p">(),</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">encoding</span> <span class="o">=</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">input_text</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">tabla_tokens</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Posición"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">)),</span>
+                             <span class="s2">"Token"</span><span class="p">:</span> <span class="n">encoding</span><span class="o">.</span><span class="n">tokens</span><span class="p">,</span> <span class="s2">"ID"</span><span class="p">:</span> <span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">,</span>
+                             <span class="s2">"Span (inicio, fin)"</span><span class="p">:</span> <span class="n">encoding</span><span class="o">.</span><span class="n">offsets</span><span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">tabla_tokens</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vocabulario real / objetivo:"</span><span class="p">,</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">get_vocab_size</span><span class="p">(),</span> <span class="s2">"/"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cantidad de tokens M:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">))</span>
+
+<span class="n">rare_text</span> <span class="o">=</span> <span class="s2">"pingüino 🦜"</span>
+<span class="n">char_rare</span> <span class="o">=</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">rare_text</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">byte_rare</span> <span class="o">=</span> <span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">rare_text</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Texto no visto:"</span><span class="p">,</span> <span class="n">rare_text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BPE de caracteres:"</span><span class="p">,</span> <span class="n">char_rare</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BPE de bytes, piezas visibles:"</span><span class="p">,</span> <span class="n">byte_rare</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"BPE de bytes, reconstrucción:"</span><span class="p">,</span> <span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">byte_rare</span><span class="o">.</span><span class="n">ids</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">token_to_id</span><span class="p">(</span><span class="s2">"[UNK]"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">char_rare</span><span class="o">.</span><span class="n">ids</span>
+<span class="k">assert</span> <span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">token_to_id</span><span class="p">(</span><span class="s2">"[UNK]"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">byte_rare</span><span class="o">.</span><span class="n">ids</span>
+<span class="k">assert</span> <span class="n">byte_tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">byte_rare</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span> <span class="o">==</span> <span class="n">rare_text</span>
+</pre></div>
+</details><div class="output"><pre>Vocabulario real / objetivo: 42 / 100
+Cantidad de tokens M: 9
+Texto no visto: pingüino 🦜
+BPE de caracteres: ['p', 'i', 'n', 'g', '[UNK]', 'i', 'n', 'o', '[UNK]']
+BPE de bytes, piezas visibles: ['p', 'i', 'n', 'g', 'Ã', '¼', 'i', 'n', 'o', 'Ġ', 'ð', 'Ł', '¦', 'ľ']
+BPE de bytes, reconstrucción: pingüino 🦜
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Posición</th>
+<th>Token</th>
+<th>ID</th>
+<th>Span (inicio, fin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>0</td>
+<td>El</td>
+<td>33</td>
+<td>(0, 2)</td>
+</tr>
+<tr>
+<th>1</th>
+<td>1</td>
+<td>gat</td>
+<td>38</td>
+<td>(3, 6)</td>
+</tr>
+<tr>
+<th>2</th>
+<td>2</td>
+<td>o</td>
+<td>16</td>
+<td>(6, 7)</td>
+</tr>
+<tr>
+<th>3</th>
+<td>3</td>
+<td>co</td>
+<td>35</td>
+<td>(8, 10)</td>
+</tr>
+<tr>
+<th>4</th>
+<td>4</td>
+<td>rr</td>
+<td>28</td>
+<td>(10, 12)</td>
+</tr>
+<tr>
+<th>5</th>
+<td>5</td>
+<td>e</td>
+<td>8</td>
+<td>(12, 13)</td>
+</tr>
+<tr>
+<th>6</th>
+<td>6</td>
+<td>en</td>
+<td>29</td>
+<td>(14, 16)</td>
+</tr>
+<tr>
+<th>7</th>
+<td>7</td>
+<td>el</td>
+<td>27</td>
+<td>(17, 19)</td>
+</tr>
+<tr>
+<th>8</th>
+<td>8</td>
+<td>jardín</td>
+<td>41</td>
+<td>(20, 26)</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="71"><p>La tabla muestra tokens, IDs y offsets reales. <code>vocab_size</code> es el presupuesto solicitado; la consulta <code>get_vocab_size()</code> da el tamaño efectivamente construido. La entrada <code>pingüino 🦜</code> contiene símbolos ausentes del corpus y permite comprobar la diferencia entre las dos políticas de cobertura.</p>
+<p>Los símbolos visibles de ByteLevel representan bytes mediante una codificación interna; no todos se leen como fragmentos lingüísticos. El decodificador permite reconstruir el texto. <strong>Que el texto sea representable no significa que el modelo haya aprendido a interpretarlo.</strong></p>
+</section>
+<section class="cell" data-notebook-cell="72"><h3 id="seccion-31"><strong>1.5.6. De los IDs observados a nn.Embedding</strong></h3>
+<p>Usamos el tamaño real del catálogo para construir la tabla y consultamos el ID de <code>[PAD]</code> en lugar de suponerlo. Una entrada de forma <code>(M,)</code> produce una salida <code>(M,d)</code>; con un lote de forma <code>(B,M)</code>, la salida tendría forma <code>(B,M,d)</code>. El padding y su máscara requieren un tratamiento coherente en el modelo completo.</p>
+</section>
+<section class="cell" data-notebook-cell="73"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">vocab_size</span> <span class="o">=</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">get_vocab_size</span><span class="p">()</span>
+<span class="n">embedding_dim</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="n">pad_id</span> <span class="o">=</span> <span class="n">char_tokenizer</span><span class="o">.</span><span class="n">token_to_id</span><span class="p">(</span><span class="s2">"[PAD]"</span><span class="p">)</span>
+<span class="n">token_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span>
+<span class="n">embedding_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">,</span> <span class="n">padding_idx</span><span class="o">=</span><span class="n">pad_id</span><span class="p">)</span>
+<span class="n">embedded</span> <span class="o">=</span> <span class="n">embedding_layer</span><span class="p">(</span><span class="n">token_ids</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"IDs observados:"</span><span class="p">,</span> <span class="n">token_ids</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pesos E:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">embedding_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Entrada:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">token_ids</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="s2">"Salida H:"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">embedded</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Primer vector, redondeado:"</span><span class="p">,</span> <span class="n">embedded</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">embedded</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">),</span> <span class="n">embedding_dim</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">token_ids</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">token_ids</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">token_ids</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">vocab_size</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">embedded</span><span class="p">,</span> <span class="n">embedding_layer</span><span class="o">.</span><span class="n">weight</span><span class="p">[</span><span class="n">token_ids</span><span class="p">])</span>
+
+<span class="c1"># Repetir un ID consulta la misma fila de esta tabla estática.</span>
+<span class="n">repeated</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">embedding_layer</span><span class="p">(</span><span class="n">repeated</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">embedding_layer</span><span class="p">(</span><span class="n">repeated</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</details><div class="output"><pre>IDs observados: [33, 38, 16, 35, 28, 8, 29, 27, 41]
+Pesos E: (42, 16)
+Entrada: (9,) Salida H: (9, 16)
+Primer vector, redondeado: [ 1.344 -1.292  0.766  0.645  0.353 -2.647 -1.458 -0.971  0.254 -0.179
+  1.199 -0.429  1.01   0.611  1.221 -0.608]
+</pre></div></section>
+<section class="cell" data-notebook-cell="74"><p>La igualdad entre <code>embedded</code> y <code>embedding_layer.weight[token_ids]</code> comprueba el lookup. Los enteros no se interpretan como coordenadas semánticas ni como magnitudes continuas. Para <code>nn.Embedding</code> son índices válidos dentro de la tabla.</p>
+</section>
+<section class="cell" data-notebook-cell="75"><h4 id="seccion-32"><strong>Ejemplo numérico fijo y acumulación del gradiente</strong></h4>
+<p>Ahora reemplazamos el azar por una tabla pequeña elegida a mano. Los IDs 2, 5 y 8 mantienen la correspondencia del esquema inicial; el ID 5 aparece dos veces. Los valores se seleccionan para verificar la consulta y no se presentan como embeddings aprendidos.</p>
+</section>
+<section class="cell" data-notebook-cell="76"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="c1"># Ejemplo fijo de lookup: los números se eligen para poder comprobarlos a mano.</span>
+<span class="n">fixed_weights</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">fixed_weights</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>  <span class="c1"># El</span>
+<span class="n">fixed_weights</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">])</span>  <span class="c1"># gato</span>
+<span class="n">fixed_weights</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>  <span class="c1"># duerme</span>
+<span class="n">fixed_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">fixed_weights</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">freeze</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">padding_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fixed_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span>
+<span class="n">fixed_output</span> <span class="o">=</span> <span class="n">fixed_layer</span><span class="p">(</span><span class="n">fixed_ids</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">fixed_output</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"El (2)"</span><span class="p">,</span> <span class="s2">"gato (5)"</span><span class="p">,</span> <span class="s2">"duerme (8)"</span><span class="p">,</span> <span class="s2">"gato (5)"</span><span class="p">],</span>
+                     <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Componente 0"</span><span class="p">,</span> <span class="s2">"Componente 1"</span><span class="p">,</span> <span class="s2">"Componente 2"</span><span class="p">]))</span>
+<span class="k">assert</span> <span class="n">fixed_output</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">fixed_output</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fixed_output</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+
+<span class="c1"># Ahora comprobar qué actualiza el backward: solo filas consultadas, excepto PAD.</span>
+<span class="n">fixed_layer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fixed_output</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">expected_grad</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">fixed_weights</span><span class="p">)</span>
+<span class="n">expected_grad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">expected_grad</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">expected_grad</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="n">fixed_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">expected_grad</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gradiente comprobado: la fila gato se acumuló dos veces."</span><span class="p">)</span>
+</pre></div>
+</details><div class="output"><pre>Gradiente comprobado: la fila gato se acumuló dos veces.
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Componente 0</th>
+<th>Componente 1</th>
+<th>Componente 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>El (2)</th>
+<td>0.2</td>
+<td>-0.1</td>
+<td>0.4</td>
+</tr>
+<tr>
+<th>gato (5)</th>
+<td>0.5</td>
+<td>0.3</td>
+<td>-0.2</td>
+</tr>
+<tr>
+<th>duerme (8)</th>
+<td>-0.4</td>
+<td>0.8</td>
+<td>0.1</td>
+</tr>
+<tr>
+<th>gato (5)</th>
+<td>0.5</td>
+<td>0.3</td>
+<td>-0.2</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="77"><p>La primera y la cuarta consulta no representan palabras con sentido diferente por aparecer en otra posición. Ambas apariciones de <code>gato</code> consultan su misma fila. Al sumar todas las salidas y aplicar <code>backward</code>, el gradiente de esa fila se acumula dos veces. El resultado muestra el mecanismo de actualización; la pérdida artificial utilizada no es un objetivo de entrenamiento lingüístico.</p>
+</section>
+<section class="cell" data-notebook-cell="78"><h2 id="seccion-33"><strong>1.6. Dimensión del embedding: capacidad, arquitectura y costo</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="79"><h3 id="seccion-34"><strong>1.6.1. Qué significa d y qué no determina |V|</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="80"><p><img alt="Figura 1.17" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z17.png"/></p>
+<p><em>Figura 1.17. d cuenta componentes de cada vector. La figura usa cuatro valores ilustrativos; el laboratorio principal utiliza d = 16.</em></p>
+</section>
+<section class="cell" data-notebook-cell="81"><p>En una tabla <math aria-label="E\in\mathbb{R}^{|V|\times d}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo><mo>×</mo><mi>d</mi></mrow></msup></mrow></math>, <math aria-label="|V|" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo></mrow></math> determina cuántas entradas existen y <math aria-label="d" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> cuántos números contiene cada vector. Las columnas son coordenadas latentes. No vienen nombradas como «plural», «animal» o «positivo», y su interpretación no se obtiene leyendo una columna aislada.</p>
+</section>
+<section class="cell" data-notebook-cell="82"><p><img alt="Figura 1.18" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z18.png"/></p>
+<p><em>Figura 1.18. Aumentar filas y aumentar columnas son modificaciones diferentes. El número de parámetros de una tabla densa es |V| × d.</em></p>
+</section>
+<section class="cell" data-notebook-cell="83"><p>El tamaño del vocabulario, la frecuencia de las piezas, la tarea y la arquitectura influyen en el diseño. Ninguno de ellos establece por sí solo un rango universal de dimensiones «suficientes». Si cambiamos la tokenización, también cambian las frecuencias y la longitud de las secuencias; no estamos modificando únicamente el número de filas.</p>
+</section>
+<section class="cell" data-notebook-cell="84"><h3 id="seccion-35"><strong>1.6.2. Dimensiones pequeñas y grandes: hipótesis que deben evaluarse</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="85"><p><img alt="Figura 1.19" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z19.png"/></p>
+<p><em>Figura 1.19. Incluso en una recta pueden ubicarse muchos valores distintos. La capacidad para representar relaciones útiles es otra pregunta.</em></p>
+</section>
+<section class="cell" data-notebook-cell="86"><p>No necesitamos un eje ortogonal por palabra para distinguir tokens. Por ejemplo, tres IDs pueden tener valores diferentes en <math aria-label="\mathbb{R}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℝ</mi></mrow></math>: <math aria-label="-1" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math>, <math aria-label="0.2" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn></mrow></math> y <math aria-label="1.3" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1.3</mn></mrow></math>. Eso no implica que una dimensión sea adecuada para una tarea lingüística compleja. Una dimensión pequeña puede limitar relaciones representables o el rendimiento del modelo, pero no fuerza por conteo que palabras diferentes compartan exactamente la misma coordenada.</p>
+</section>
+<section class="cell" data-notebook-cell="87"><p><img alt="Figura 1.20" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z20.png"/></p>
+<p><em>Figura 1.20. Más dimensiones aumentan parámetros y costo de almacenamiento. La calidad obtenida se comprueba mediante entrenamiento y validación.</em></p>
+</section>
+<section class="cell" data-notebook-cell="88"><p>Aumentar <math aria-label="d" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> amplía una parte de la parametrización. Puede ayudar, no aportar mejoras o favorecer sobreajuste en determinadas condiciones. No existe una ley que exija miles de ejemplos para cada parámetro ni que vuelva inevitable el sobreajuste por elegir una dimensión grande. La regularización, el objetivo, los datos y las otras capas también importan.</p>
+</section>
+<section class="cell" data-notebook-cell="89"><h3 id="seccion-36"><strong>1.6.3. Tabla de entrada y representación contextual</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="90"><p><img alt="Figura 1.21" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z21.png"/></p>
+<p><em>Figura 1.21. Un mismo token puede consultar la misma fila inicial y producir representaciones contextuales distintas después de procesar su secuencia.</em></p>
+</section>
+<section class="cell" data-notebook-cell="91"><p>La tabla inicial asigna una fila por entrada. Un modelo contextual combina esa información con posiciones y otras piezas del texto. Por eso, el vector de salida asociado con <code>banco</code> puede diferir entre «El banco abrió» y «Me senté en el banco». Si un modelo suma información posicional antes de otras capas, la entrada a esas capas ya puede variar; conviene especificar de qué tensor hablamos.</p>
+<p>La dimensión del embedding de entrada y el ancho interno del modelo pueden coincidir o estar conectados por una proyección. En un modelo preentrenado deben respetarse las formas y el catálogo compatibles con sus pesos. Cambiar <math aria-label="d" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math> no es una opción independiente que pueda aplicarse sin adaptar la arquitectura.</p>
+</section>
+<section class="cell" data-notebook-cell="92"><h3 id="seccion-37"><strong>1.6.4. Memoria de pesos: distinguir bytes, MB y MiB</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="93"><p><img alt="Figura 1.22" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z22.png"/></p>
+<p><em>Figura 1.22. Los cálculos corresponden únicamente a los datos de pesos FP32 de una tabla densa. MB utiliza 10⁶ bytes; MiB utiliza 2²⁰ bytes.</em></p>
+</section>
+<section class="cell" data-notebook-cell="94"><p>Si cada elemento ocupa <math aria-label="b" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi></mrow></math> bytes, los datos de la tabla requieren:</p>
+<p><math aria-label="\operatorname{bytes}(E)=|V|\,d\,b." display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>bytes</mo><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">|</mo><mi>V</mi><mo stretchy="false">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mspace width="0.167em"></mspace><mi>b</mi><mo>.</mo></mrow></math></p>
+<p>Con FP32, <math aria-label="b=4" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>=</mo><mn>4</mn></mrow></math>. Para 50 000 entradas y <math aria-label="d=300" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>300</mn></mrow></math>, obtenemos 60 000 000 bytes: 60 MB, aproximadamente 57,22 MiB. Con <math aria-label="d=4096" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>4096</mn></mrow></math>, obtenemos 819 200 000 bytes: 819,2 MB o exactamente 781,25 MiB. El cálculo no incluye sobrecarga del objeto, gradientes, optimizador, activaciones ni el resto del modelo.</p>
+</section>
+<section class="cell" data-notebook-cell="95"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">embedding_memory</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cuenta solo los datos de pesos; no reserva la matriz completa."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"vocab_size y dim deben ser enteros"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">vocab_size</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">dim</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"vocab_size y dim deben ser positivos"</span><span class="p">)</span>
+    <span class="n">item_bytes</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">((),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+    <span class="n">nbytes</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">*</span> <span class="n">dim</span> <span class="o">*</span> <span class="n">item_bytes</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"|V|"</span><span class="p">:</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="n">dim</span><span class="p">,</span> <span class="s2">"bytes/elemento"</span><span class="p">:</span> <span class="n">item_bytes</span><span class="p">,</span>
+            <span class="s2">"Parámetros"</span><span class="p">:</span> <span class="n">vocab_size</span> <span class="o">*</span> <span class="n">dim</span><span class="p">,</span> <span class="s2">"Bytes de pesos"</span><span class="p">:</span> <span class="n">nbytes</span><span class="p">,</span>
+            <span class="s2">"MB"</span><span class="p">:</span> <span class="n">nbytes</span> <span class="o">/</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"MiB"</span><span class="p">:</span> <span class="n">nbytes</span> <span class="o">/</span> <span class="mi">2</span><span class="o">**</span><span class="mi">20</span><span class="p">}</span>
+
+<span class="n">memoria</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">embedding_memory</span><span class="p">(</span><span class="mi">50_000</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">memoria</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">memoria</span><span class="p">[</span><span class="s2">"Bytes de pesos"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">60_000_000</span><span class="p">,</span> <span class="mi">819_200_000</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">embedding_memory</span><span class="p">(</span><span class="mi">50_000</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)[</span><span class="s2">"MiB"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">781.25</span>
+<span class="n">actual_bytes</span> <span class="o">=</span> <span class="n">embedding_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">*</span> <span class="n">embedding_layer</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">element_size</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">actual_bytes</span> <span class="o">==</span> <span class="n">embedding_memory</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">)[</span><span class="s2">"Bytes de pesos"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tabla pequeña observada:"</span><span class="p">,</span> <span class="n">actual_bytes</span><span class="p">,</span> <span class="s2">"bytes de datos FP32."</span><span class="p">)</span>
+</pre></div>
+</details><div class="output"><pre>Tabla pequeña observada: 2688 bytes de datos FP32.
+</pre></div><div class="output"><div>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>|V|</th>
+<th>d</th>
+<th>bytes/elemento</th>
+<th>Parámetros</th>
+<th>Bytes de pesos</th>
+<th>MB</th>
+<th>MiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>50000</td>
+<td>300</td>
+<td>4</td>
+<td>15000000</td>
+<td>60000000</td>
+<td>60.0</td>
+<td>57.220459</td>
+</tr>
+<tr>
+<th>1</th>
+<td>50000</td>
+<td>4096</td>
+<td>4</td>
+<td>204800000</td>
+<td>819200000</td>
+<td>819.2</td>
+<td>781.250000</td>
+</tr>
+</tbody>
+</table>
+</div></div></section>
+<section class="cell" data-notebook-cell="96"><p>No reservamos una tabla gigantesca para comprobar la cuenta: consultamos el tamaño de un elemento y multiplicamos. En la tabla pequeña real también contrastamos la fórmula con <code>numel() * element_size()</code>. El costo de operaciones posteriores depende de sus formas: algunas proyecciones son cuadráticas en el ancho, mientras que un lookup no es una multiplicación matricial densa de ese tipo.</p>
+</section>
+<section class="cell" data-notebook-cell="97"><h3 id="seccion-38"><strong>1.6.5. Heurísticas: puntos de partida, no leyes del lenguaje</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="98"><p><img alt="Figura 1.23" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z23.png"/></p>
+<p><em>Figura 1.23. Se propone comparar candidatos, no declarar un ganador sin entrenarlo. Los valores 16, 32 y 64 ilustran un conjunto de prueba.</em></p>
+</section>
+<section class="cell" data-notebook-cell="99"><p>No utilizaremos <math aria-label="16|V|^{1/4}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>16</mn><mo stretchy="false">|</mo><mi>V</mi><msup><mo stretchy="false">|</mo><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msup></mrow></math> como una regla universal ni la atribuiremos conjuntamente a Google y fastai. Las heurísticas de embeddings de variables categóricas resuelven otro problema de diseño. Por ejemplo, la documentación de fastai publica <code>min(600, round(1.6 * n_cat**0.56))</code> para su contexto tabular; eso no la convierte en una fórmula para el ancho de cualquier modelo de lenguaje. <a href="#fuente-r10">R10</a></p>
+<p>En un modelo desde cero podemos comparar un conjunto razonable de candidatos manteniendo particiones y protocolo. Elegimos con validación, registrando calidad, memoria y latencia. Reservamos el test para la evaluación final. En esta clase no se entrenó ese barrido: no hay puntajes inventados que prueben que una dimensión sea mejor que otra.</p>
+</section>
+<section class="cell" data-notebook-cell="100"><h3 id="seccion-39"><strong>1.6.6. Alineación del hardware y restricciones del modelo</strong></h3>
+</section>
+<section class="cell" data-notebook-cell="101"><p><img alt="Figura 1.24" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z24.png"/></p>
+<p><em>Figura 1.24. La alineación puede ayudar a determinadas operaciones. No convierte cualquier dimensión potencia de dos en una elección óptima para el sistema completo.</em></p>
+</section>
+<section class="cell" data-notebook-cell="102"><p>Las recomendaciones de alineación para Tensor Cores dependen del tipo de dato, la biblioteca, la GPU y las formas de la multiplicación. Una dimensión no tiene que ser una potencia de dos, y un lookup de embeddings no es una GEMM. Medir una operación tampoco determina por sí solo la latencia del pipeline completo. <a href="#fuente-r11">R11</a></p>
+<p>Por eso no descartamos <math aria-label="d=300" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>300</mn></mrow></math> únicamente por su forma numérica, ni cambiamos un modelo preentrenado para cumplir una regla informal. Primero identificamos la operación relevante, comprobamos compatibilidad y medimos en el dispositivo objetivo.</p>
+</section>
+<section class="cell" data-notebook-cell="103"><p><img alt="Figura 1.25" decoding="async" loading="lazy" src="../materiales/nlp/clase-01/clase-1/z25.png"/></p>
+<p><em>Figura 1.25. La decisión cambia entre una demostración, un modelo desde cero y un modelo preentrenado. El criterio debe documentarse junto con sus restricciones.</em></p>
+</section>
+<section class="cell" data-notebook-cell="104"><h2 id="seccion-40"><strong>1.7. Visualización: una tabla de valores no es un mapa del significado</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="105"><h3 id="seccion-41"><strong>1.7.1. Leer ejes antes de interpretar colores o alturas</strong></h3>
+<p>La salida <math aria-label="H" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi></mrow></math> contiene una fila por posición y una columna por componente. Podemos dibujar esos valores como una imagen o una superficie. <strong>La forma de dibujarlos no convierte a la matriz en una superficie semántica intrínseca.</strong></p>
+<p>La analogía de una planilla sirve para distinguir filas, columnas y contenido. Su límite es que las componentes latentes no son materias con nombres conocidos y sus valores no son calificaciones. El eje horizontal recorre índices de componentes; no representa por sí solo todo <math aria-label="\mathbb{R}^d" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ℝ</mi><mi>d</mi></msup></mrow></math>. El eje vertical recorre posiciones de tokens, no tiempo físico.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento visual</th>
+<th>Qué representa en este laboratorio</th>
+<th>Qué no permite concluir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>Índice de componente 0…d−1</td>
+<td>Una característica lingüística identificada</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Posición y token en la secuencia</td>
+<td>Tiempo de cómputo o una distancia entre palabras</td>
+</tr>
+<tr>
+<td>Color del mapa</td>
+<td>Valor numérico de H en esa celda</td>
+<td>Calidad o significado aprendido</td>
+</tr>
+<tr>
+<td>Z de la superficie</td>
+<td>El mismo valor como altura gráfica</td>
+<td>Una tercera dimensión semántica del modelo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="cell" data-notebook-cell="106"><h3 id="seccion-42"><strong>1.7.2. Mapa de calor y superficie interactiva</strong></h3>
+<p>Las funciones reciben la matriz y sus etiquetas como argumentos. La escala se ajusta al máximo absoluto para no ocultar valores fuera de un intervalo fijo. Los gráficos utilizan los tokens y los IDs observados en el laboratorio, y muestran explícitamente que los pesos todavía no se entrenaron.</p>
+</section>
+<section class="cell" data-notebook-cell="107"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">validate_plot_inputs</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Valida una matriz 2D finita y la cantidad de etiquetas de cada eje."""</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">matrix</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Se necesita una matriz 2D no vacía"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"La matriz debe contener valores finitos"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">matrix</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_labels</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_labels</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Las etiquetas no coinciden con la forma de la matriz"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">matrix</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_embedding_heatmap</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Color = valor; X = componente; Y = posición del token."""</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="n">validate_plot_inputs</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span>
+    <span class="n">bound</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Heatmap</span><span class="p">(</span>
+        <span class="n">z</span><span class="o">=</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">x_labels</span><span class="p">),</span> <span class="n">y</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">y_labels</span><span class="p">),</span> <span class="n">zmin</span><span class="o">=-</span><span class="n">bound</span><span class="p">,</span> <span class="n">zmax</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span>
+        <span class="n">colorscale</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"fondo"</span><span class="p">]],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"durazno"</span><span class="p">]]],</span>
+        <span class="n">colorbar</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Valor de la&lt;br&gt;componente"</span><span class="p">}},</span>
+        <span class="n">hovertemplate</span><span class="o">=</span><span class="s2">"Componente: %</span><span class="si">{x}</span><span class="s2">&lt;br&gt;Posición/token: %</span><span class="si">{y}</span><span class="s2">&lt;br&gt;Valor: %</span><span class="si">{z:.4f}</span><span class="s2">&lt;extra&gt;&lt;/extra&gt;"</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Tabla de valores de embeddings iniciales (sin entrenamiento)"</span><span class="p">,</span>
+        <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"Índice de componente: no una característica lingüística nombrada"</span><span class="p">,</span>
+        <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"Posición y token en la secuencia"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">520</span><span class="p">,</span>
+        <span class="n">paper_bgcolor</span><span class="o">=</span><span class="n">PALETA</span><span class="p">[</span><span class="s2">"fondo"</span><span class="p">],</span> <span class="n">plot_bgcolor</span><span class="o">=</span><span class="n">PALETA</span><span class="p">[</span><span class="s2">"panel"</span><span class="p">],</span>
+        <span class="n">font</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"texto"</span><span class="p">]},</span> <span class="n">margin</span><span class="o">=</span><span class="p">{</span><span class="s2">"l"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">autorange</span><span class="o">=</span><span class="s2">"reversed"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_embedding_surface</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Superficie ilustrativa de valores; usa exclusivamente sus argumentos."""</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="n">validate_plot_inputs</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span>
+    <span class="n">bound</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Surface</span><span class="p">(</span>
+        <span class="n">z</span><span class="o">=</span><span class="n">matrix</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">cmin</span><span class="o">=-</span><span class="n">bound</span><span class="p">,</span> <span class="n">cmax</span><span class="o">=</span><span class="n">bound</span><span class="p">,</span>
+        <span class="n">colorscale</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">]],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"panel"</span><span class="p">]],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"durazno"</span><span class="p">]]],</span>
+        <span class="n">colorbar</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Valor"</span><span class="p">}},</span>
+        <span class="n">hovertemplate</span><span class="o">=</span><span class="s2">"Índice de componente: %</span><span class="si">{x}</span><span class="s2">&lt;br&gt;Posición: %</span><span class="si">{y}</span><span class="s2">&lt;br&gt;Valor: %</span><span class="si">{z:.4f}</span><span class="s2">&lt;extra&gt;&lt;/extra&gt;"</span><span class="p">,</span>
+    <span class="p">))</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Superficie de una tabla: la altura representa un valor, no una distancia semántica"</span><span class="p">,</span>
+        <span class="n">scene</span><span class="o">=</span><span class="p">{</span><span class="s2">"xaxis"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Componente"</span><span class="p">,</span> <span class="s2">"tickvals"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_labels</span><span class="p">))),</span>
+                          <span class="s2">"ticktext"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">x_labels</span><span class="p">)},</span>
+               <span class="s2">"yaxis"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Posición/token"</span><span class="p">,</span> <span class="s2">"tickvals"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_labels</span><span class="p">))),</span>
+                          <span class="s2">"ticktext"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">y_labels</span><span class="p">)},</span>
+               <span class="s2">"zaxis"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Valor numérico"</span><span class="p">},</span>
+               <span class="s2">"camera"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"eye"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mf">1.6</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="o">-</span><span class="mf">1.7</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">}},</span>
+               <span class="s2">"bgcolor"</span><span class="p">:</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"fondo"</span><span class="p">]},</span>
+        <span class="n">paper_bgcolor</span><span class="o">=</span><span class="n">PALETA</span><span class="p">[</span><span class="s2">"fondo"</span><span class="p">],</span> <span class="n">font</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="n">PALETA</span><span class="p">[</span><span class="s2">"texto"</span><span class="p">]},</span> <span class="n">height</span><span class="o">=</span><span class="mi">620</span><span class="p">,</span>
+        <span class="n">margin</span><span class="o">=</span><span class="p">{</span><span class="s2">"l"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+<span class="n">embedding_matrix</span> <span class="o">=</span> <span class="n">embedded</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+<span class="n">x_labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Dim </span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">embedding_dim</span><span class="p">)]</span>
+<span class="n">y_labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tok</span><span class="si">}</span><span class="s2"> (ID </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">encoding</span><span class="o">.</span><span class="n">tokens</span><span class="p">,</span> <span class="n">encoding</span><span class="o">.</span><span class="n">ids</span><span class="p">))]</span>
+<span class="n">fig_heatmap</span> <span class="o">=</span> <span class="n">plot_embedding_heatmap</span><span class="p">(</span><span class="n">embedding_matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span>
+<span class="n">fig_surface</span> <span class="o">=</span> <span class="n">plot_embedding_surface</span><span class="p">(</span><span class="n">embedding_matrix</span><span class="p">,</span> <span class="n">x_labels</span><span class="p">,</span> <span class="n">y_labels</span><span class="p">)</span>
+<span class="n">fig_heatmap</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">fig_surface</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</details><div class="output"><div aria-label="Visualización interactiva del laboratorio" class="plotly-graph-div" id="plot-1-1" role="img"></div></div><div class="output"><div aria-label="Visualización interactiva del laboratorio" class="plotly-graph-div" id="plot-1-2" role="img"></div></div></section>
+<section class="cell" data-notebook-cell="108"><p>La superficie conecta celdas vecinas para facilitar la lectura. Esa interpolación es una decisión gráfica; el modelo no afirma que exista un terreno continuo entre posiciones de tokens o índices de componentes. Permutar filas o columnas cambiaría el dibujo sin convertirlo en evidencia de un nuevo significado.</p>
+<p>Estas vistas sirven para inspeccionar repetición de filas, rangos de valores y formas. Para estudiar relaciones entre vectores aprendidos necesitaríamos un modelo entrenado y una pregunta concreta. Una proyección mediante PCA o t-SNE tampoco sería idéntica a dibujar los valores de la matriz como superficie.</p>
+</section>
+<section class="cell" data-notebook-cell="109"><h3 id="seccion-43"><strong>1.7.3. Comprobaciones integradas y contraejemplos</strong></h3>
+<p>Las comprobaciones siguientes verifican propiedades concretas: una cadena cubierta se reconstruye, las reglas BPE no se confunden con prefijo más largo y las funciones gráficas funcionan con datos distintos a los globales. No evalúan calidad lingüística ni rendimiento de GPU.</p>
+</section>
+<section class="cell" data-notebook-cell="110"><details class="source-code"><summary>Código Python</summary><button class="copy-code" type="button">Copiar código</button><div class="highlight"><pre><span></span><span class="c1"># Contraejemplo verificable: la inferencia BPE no equivale a longest-prefix.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">longest_prefix_demo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">vocabulary</span><span class="p">):</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">text</span><span class="p">:</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">vocabulary</span> <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Prefijo no cubierto"</span><span class="p">)</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="p">))</span>
+        <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">best</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">best</span><span class="p">):]</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span>
+
+<span class="n">counter_merges</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)]</span>
+<span class="n">counter_vocab</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"bc"</span><span class="p">,</span> <span class="s2">"ab"</span><span class="p">}</span>
+<span class="k">assert</span> <span class="n">encode_toy_bpe</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">,</span> <span class="n">counter_merges</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">})</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"bc"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">longest_prefix_demo</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">,</span> <span class="n">counter_vocab</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">)</span>
+
+<span class="c1"># Cobertura: cada cadena de {a,b} de largo 0..5 se reconstruye sin pérdidas.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">letters</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">size</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">encode_toy_bpe</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">toy_merges</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">}))</span> <span class="o">==</span> <span class="n">text</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">encode_toy_bpe</span><span class="p">(</span><span class="s2">"á"</span><span class="p">,</span> <span class="n">toy_merges</span><span class="p">,</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">})</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="k">pass</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"El BPE didáctico debe rechazar un carácter no cubierto"</span><span class="p">)</span>
+
+<span class="c1"># Prueba del gráfico con OTRAS etiquetas y otra matriz: detecta dependencias globales.</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">7.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">]])</span>
+<span class="n">probe_fig</span> <span class="o">=</span> <span class="n">plot_embedding_surface</span><span class="p">(</span><span class="n">probe</span><span class="p">,</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"fila A"</span><span class="p">,</span> <span class="s2">"fila B"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">probe_fig</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">ticktext</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"fila A"</span><span class="p">,</span> <span class="s2">"fila B"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">probe_fig</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">probe</span><span class="p">)</span>
+<span class="n">probe_heat</span> <span class="o">=</span> <span class="n">plot_embedding_heatmap</span><span class="p">(</span><span class="n">probe</span><span class="p">,</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"fila A"</span><span class="p">,</span> <span class="s2">"fila B"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">probe_heat</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">zmin</span> <span class="o">==</span> <span class="o">-</span><span class="mf">7.0</span> <span class="ow">and</span> <span class="n">probe_heat</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">zmax</span> <span class="o">==</span> <span class="mf">7.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Comprobaciones aprobadas: normalización, BPE, cobertura, lookup, gradientes, memoria y gráficos."</span><span class="p">)</span>
+</pre></div>
+</details><div class="output"><pre>Comprobaciones aprobadas: normalización, BPE, cobertura, lookup, gradientes, memoria y gráficos.
+</pre></div></section>
+<section class="cell" data-notebook-cell="111"><h2 id="seccion-44"><strong>1.8. Fuentes, alcance y verificación</strong></h2>
+</section>
+<section class="cell" data-notebook-cell="112"><h3 id="seccion-45"><strong>1.8.1. Fuentes primarias por concepto</strong></h3>
+<p>Las referencias se consultaron el <strong>1 de diciembre de 2026</strong>. Los artículos originales se conservan por su función fundacional; la documentación enlazada permite comprobar contratos de bibliotecas y matices de implementación. Las versiones ejecutadas están registradas en el archivo de verificación del paquete.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Referencia</th>
+<th>Consulta principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="fuente-r1"></a>R1</td>
+<td>Sennrich, Haddow y Birch (2016). <a href="https://aclanthology.org/P16-1162/">Neural Machine Translation of Rare Words with Subword Units</a>. ACL, 1715–1725. DOI: 10.18653/v1/P16-1162.</td>
+<td>Adaptación de BPE a unidades de subpalabra</td>
+</tr>
+<tr>
+<td><a id="fuente-r2"></a>R2</td>
+<td>Hugging Face. <a href="https://huggingface.co/learn/llm-course/en/chapter6/5">Byte-Pair Encoding tokenization</a>.</td>
+<td>Entrenamiento e inferencia con reglas de fusión</td>
+</tr>
+<tr>
+<td><a id="fuente-r3"></a>R3</td>
+<td>Bojanowski, Grave, Joulin y Mikolov (2017). <a href="https://aclanthology.org/Q17-1010/">Enriching Word Vectors with Subword Information</a>. TACL, 5, 135–146. DOI: 10.1162/tacl_a_00051.</td>
+<td>N-gramas de caracteres y representaciones fastText</td>
+</tr>
+<tr>
+<td><a id="fuente-r4"></a>R4</td>
+<td>Unicode Consortium. <a href="https://www.unicode.org/reports/tr15/">Unicode Standard Annex #15: Unicode Normalization Forms</a>.</td>
+<td>NFC, NFD y equivalencia canónica</td>
+</tr>
+<tr>
+<td><a id="fuente-r5"></a>R5</td>
+<td>PyTorch. <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html">torch.nn.Embedding</a>.</td>
+<td>Lookup, forma de pesos y entradas; padding_idx</td>
+</tr>
+<tr>
+<td><a id="fuente-r6"></a>R6</td>
+<td>Hugging Face Tokenizers. <a href="https://huggingface.co/docs/tokenizers/python/latest/api/reference.html#trainers">Trainers, documentación Python</a>.</td>
+<td>BpeTrainer, presupuesto, frecuencia mínima y alfabeto inicial</td>
+</tr>
+<tr>
+<td><a id="fuente-r7"></a>R7</td>
+<td>Hugging Face Tokenizers. <a href="https://huggingface.co/docs/tokenizers/main/en/components">Components</a>.</td>
+<td>Normalizadores opcionales, presegmentación y ByteLevel</td>
+</tr>
+<tr>
+<td><a id="fuente-r8"></a>R8</td>
+<td>Snowball. <a href="https://snowballstem.org/algorithms/spanish/stemmer.html">Spanish stemming algorithm</a>. NLTK. <a href="https://www.nltk.org/api/nltk.stem.SnowballStemmer.html">SnowballStemmer</a>.</td>
+<td>Reglas y ejecución del stemming español</td>
+</tr>
+<tr>
+<td><a id="fuente-r9"></a>R9</td>
+<td>spaCy. <a href="https://spacy.io/api/lemmatizer">Lemmatizer</a> y <a href="https://spacy.io/usage/linguistic-features">Linguistic Features</a>.</td>
+<td>Modos de lematización y dependencias de POS</td>
+</tr>
+<tr>
+<td><a id="fuente-r10"></a>R10</td>
+<td>fastai. <a href="https://docs.fast.ai/tabular/tabular.model.html">Tabular model: emb_sz_rule</a>.</td>
+<td>Alcance de una heurística para variables categóricas</td>
+</tr>
+<tr>
+<td><a id="fuente-r11"></a>R11</td>
+<td>NVIDIA. <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/">Matrix Multiplication Background User's Guide</a>.</td>
+<td>Alineación y eficiencia de multiplicaciones matriciales</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Plotly. <a href="https://plotly.com/python/heatmaps/">Heatmaps</a> y <a href="https://plotly.com/python/3d-surface-plots/">3D Surface Plots</a>.</td>
+<td>Ejes y valores en las visualizaciones interactivas</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="cell" data-notebook-cell="113"><h3 id="seccion-46"><strong>1.8.2. Material complementario conservado</strong></h3>
+<p>El notebook original remitía a una <a href="https://drive.google.com/file/d/1fxbhCJ6f9nTZXvzaqboVLrMFQE1AlXZv/view?usp=share_link">tesis de grado aportada por el autor</a> y a <a href="https://d2l.ai/">Dive into Deep Learning</a>. Se conservan como material complementario. No atribuimos a la tesis afirmaciones específicas sin haber contrastado su contenido. Dive into Deep Learning no es el libro Deep Learning de Goodfellow, Bengio y Courville.</p>
+</section>
+<section class="cell" data-notebook-cell="114"><h3 id="seccion-47"><strong>1.8.3. Qué se comprueba y qué queda fuera del laboratorio</strong></h3>
+<p>El notebook comprueba transformaciones de texto, conteos y fusiones, cobertura del alfabeto, correspondencia entre IDs y filas, formas de tensores, un backward numérico, bytes de pesos y el contrato de las funciones de visualización. El informe adjunto registra el resultado de la ejecución efectuada.</p>
+<p>No se entrenó un modelo para medir semejanza semántica, no se compararon dimensiones mediante puntajes de validación y no se midió aceleración en GPU. Las figuras de decisiones y costos no deben leerse como resultados experimentales de esas tareas.</p>
+</section><div class="pager"><a href="clase-02-word2vec.html">02 · Word2Vec: aprender representaciones a partir del contexto →</a></div><footer><p>© 2026 Jacobo León Juárez. Material docente propio: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Código propio: Apache 2.0. Los materiales de terceros conservan sus autores y condiciones.</p><p><a href="../citar.html">Cómo citar · BibTeX</a> · <a href="https://github.com/leonCTFHTB/NLP-ASR-ML-DL-2026/archive/refs/heads/main.zip">Descargar repositorio</a></p><p class="third-party-notice">Los pasajes adaptados de Dive into Deep Learning conservan CC BY-SA 4.0 y su código MIT modificada. <a href="../citar.html">Créditos y condiciones de las fuentes</a></p><p><a href="../revision.html">Bibliografía y criterios del material</a></p></footer></main><script src="../assets/nlp/plotly.min.js"></script><script src="../assets/site.js"></script><script>{const p={"data": [{"colorbar": {"title": {"text": "Valor de la\u003cbr>componente"}}, "colorscale": [[0, "#91b9e3"], [0.5, "#10131c"], [1, "#d6a487"]], "hovertemplate": "Componente: %{x}\u003cbr>Posición/token: %{y}\u003cbr>Valor: %{z:.4f}\u003cextra>\u003c/extra>", "type": "heatmap", "x": ["Dim 0", "Dim 1", "Dim 2", "Dim 3", "Dim 4", "Dim 5", "Dim 6", "Dim 7", "Dim 8", "Dim 9", "Dim 10", "Dim 11", "Dim 12", "Dim 13", "Dim 14", "Dim 15"], "y": ["0: El (ID 33)", "1: gat (ID 38)", "2: o (ID 16)", "3: co (ID 35)", "4: rr (ID 28)", "5: e (ID 8)", "6: en (ID 29)", "7: el (ID 27)", "8: jardín (ID 41)"], "z": {"bdata": "AAAA4GmA9T8AAABA+qz0vwAAAGASheg/AAAAoB6n5D8AAAAAu5zWPwAAAEAOLgXAAAAAABJS978AAACgYRTvvwAAAKALQtA/AAAAgGnrxr8AAADgRDDzPwAAAGBLeNu/AAAAwB8q8D8AAAAApI3jPwAAAACOiPM/AAAA4NFx478AAACAe/r9vwAAAKB0mwJAAAAAwNdz7b8AAABA0FDlPwAAAOBMLdy/AAAAwCyLAsAAAABgnLb0PwAAAICNgMw/AAAAgJwl678AAAAgEWL6PwAAAODtm/k/AAAAwGwetL8AAABgQZbbPwAAAKAYk9c/AAAA4Adx6D8AAAAgGN7yPwAAACB37+W/AAAA4KwI4j8AAACgYx34vwAAAMBJxfm/AAAAwCyq978AAADAYarbPwAAACDVAMC/AAAAIB0H6T8AAABgjZT5vwAAAMDw77u/AAAAAOri5j8AAABgDgqkPwAAAKDN5PQ/AAAA4FmQzz8AAABgNqT/vwAAACBXU5I/AAAAwIDA/T8AAAAgKPoEQAAAAKCOntc/AAAAQMpW2D8AAADgL3jJPwAAAOA3OM6/AAAAwAtr0z8AAADADs7cvwAAAEByVN4/AAAAYI7P5D8AAABA6ajyPwAAAICrV5E/AAAAgPMK4T8AAAAgKVDjvwAAAKAkTsa/AAAAYJ5+4z8AAAAgZCT2vwAAAGDnKN8/AAAAQFAI8L8AAADgqt6gPwAAACDyd9u/AAAAYONq778AAACAvovkvwAAAEBqc+o/AAAAQFt2+T8AAADAnu2+vwAAAKDP6d6/AAAAYBcBvT8AAADAKMCzPwAAAOCuh+2/AAAAACYx9L8AAABgeWDxPwAAAKAI5v4/AAAAIJgw8D8AAABghfv2vwAAAODnE/K/AAAAYJRpwb8AAABAoyr6PwAAAOCi8+Q/AAAAIKFu4j8AAADgnUPyPwAAAKCXApM/AAAA4JPk/L8AAACgKZ3tPwAAAGCkBdi/AAAAoIaH8D8AAABgC/nlvwAAAADHYOQ/AAAAoNeL8T8AAAAg0eDlvwAAAMA36LA/AAAA4BhbSb8AAACAZb7EPwAAAAClIvM/AAAAQAHm9L8AAABAq3b2vwAAACCd9PC/AAAAgBSR0z8AAAAAUJDaPwAAAEAP9ea/AAAAYPerBkAAAAAAbkH/PwAAACCzYwBAAAAAwJpo8b8AAACAr53fvwAAAMCQL/I/AAAAoMmO3b8AAABgPLj2PwAAAEARJ+s/AAAAoDOFqL8AAABg2GTlPwAAAAAMsPA/AAAAwKwT5j8AAAAAyAH1vwAAAAAAW6M/AAAAoC+58r8AAAAAX2q6vwAAAOAVCPM/AAAA4JtX6D8AAADguuHnvwAAAKAyiNq/AAAAIG4W5r8AAABgNG/NvwAAAGDWYAHAAAAAoGhytj8AAABAJIDxPwAAAKDvIr6/AAAAgPgc078AAABgD4TuvwAAAMBLrLe/AAAAoDdE8L8AAABAi3B/vwAAAOBDleC/AAAAYIjd6j8AAADgrvatPwAAAOAksfq/", "dtype": "f8", "shape": "9, 16"}, "zmax": 2.833967924118042, "zmin": -2.833967924118042}], "layout": {"font": {"color": "#e8e7ee"}, "height": 520, "margin": {"b": 100, "l": 180, "r": 60, "t": 90}, "paper_bgcolor": "#10131c", "plot_bgcolor": "#1c2233", "template": {"data": {"bar": [{"error_x": {"color": "#2a3f5f"}, "error_y": {"color": "#2a3f5f"}, "marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "bar"}], "barpolar": [{"marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "barpolar"}], "carpet": [{"aaxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "baxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "type": "carpet"}], "choropleth": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "choropleth"}], "contour": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "contour"}], "contourcarpet": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "contourcarpet"}], "heatmap": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "heatmap"}], "histogram": [{"marker": {"pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "histogram"}], "histogram2d": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "histogram2d"}], "histogram2dcontour": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "histogram2dcontour"}], "mesh3d": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "mesh3d"}], "parcoords": [{"line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "parcoords"}], "pie": [{"automargin": true, "type": "pie"}], "scatter": [{"fillpattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}, "type": "scatter"}], "scatter3d": [{"line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatter3d"}], "scattercarpet": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattercarpet"}], "scattergeo": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattergeo"}], "scattergl": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattergl"}], "scattermap": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattermap"}], "scatterpolar": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterpolar"}], "scatterpolargl": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterpolargl"}], "scatterternary": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterternary"}], "surface": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "surface"}], "table": [{"cells": {"fill": {"color": "#EBF0F8"}, "line": {"color": "white"}}, "header": {"fill": {"color": "#C8D4E3"}, "line": {"color": "white"}}, "type": "table"}]}, "layout": {"annotationdefaults": {"arrowcolor": "#2a3f5f", "arrowhead": 0, "arrowwidth": 1}, "autotypenumbers": "strict", "coloraxis": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "colorscale": {"diverging": [[0, "#8e0152"], [0.1, "#c51b7d"], [0.2, "#de77ae"], [0.3, "#f1b6da"], [0.4, "#fde0ef"], [0.5, "#f7f7f7"], [0.6, "#e6f5d0"], [0.7, "#b8e186"], [0.8, "#7fbc41"], [0.9, "#4d9221"], [1, "#276419"]], "sequential": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "sequentialminus": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}, "colorway": ["#636efa", "#EF553B", "#00cc96", "#ab63fa", "#FFA15A", "#19d3f3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"], "font": {"color": "#2a3f5f"}, "geo": {"bgcolor": "white", "lakecolor": "white", "landcolor": "#E5ECF6", "showlakes": true, "showland": true, "subunitcolor": "white"}, "hoverlabel": {"align": "left"}, "hovermode": "closest", "paper_bgcolor": "white", "plot_bgcolor": "#E5ECF6", "polar": {"angularaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "bgcolor": "#E5ECF6", "radialaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "scene": {"xaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}, "yaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}, "zaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}}, "shapedefaults": {"line": {"color": "#2a3f5f"}}, "ternary": {"aaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "baxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "bgcolor": "#E5ECF6", "caxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "title": {"x": 0.05}, "xaxis": {"automargin": true, "gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "zerolinewidth": 2}, "yaxis": {"automargin": true, "gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "zerolinewidth": 2}}}, "title": {"text": "Tabla de valores de embeddings iniciales (sin entrenamiento)"}, "xaxis": {"title": {"text": "Índice de componente: no una característica lingüística nombrada"}}, "yaxis": {"autorange": "reversed", "title": {"text": "Posición y token en la secuencia"}}}};Plotly.newPlot("plot-1-1",p.data,p.layout,{responsive:true}).then(()=>{if(p.frames)Plotly.addFrames("plot-1-1",p.frames);});}
+{const p={"data": [{"cmax": 2.833967924118042, "cmin": -2.833967924118042, "colorbar": {"title": {"text": "Valor"}}, "colorscale": [[0, "#91b9e3"], [0.5, "#1c2233"], [1, "#d6a487"]], "hovertemplate": "Índice de componente: %{x}\u003cbr>Posición: %{y}\u003cbr>Valor: %{z:.4f}\u003cextra>\u003c/extra>", "type": "surface", "x": {"bdata": "AAECAwQFBgcICQoLDA0ODw==", "dtype": "i1"}, "y": {"bdata": "AAECAwQFBgcI", "dtype": "i1"}, "z": {"bdata": "AAAA4GmA9T8AAABA+qz0vwAAAGASheg/AAAAoB6n5D8AAAAAu5zWPwAAAEAOLgXAAAAAABJS978AAACgYRTvvwAAAKALQtA/AAAAgGnrxr8AAADgRDDzPwAAAGBLeNu/AAAAwB8q8D8AAAAApI3jPwAAAACOiPM/AAAA4NFx478AAACAe/r9vwAAAKB0mwJAAAAAwNdz7b8AAABA0FDlPwAAAOBMLdy/AAAAwCyLAsAAAABgnLb0PwAAAICNgMw/AAAAgJwl678AAAAgEWL6PwAAAODtm/k/AAAAwGwetL8AAABgQZbbPwAAAKAYk9c/AAAA4Adx6D8AAAAgGN7yPwAAACB37+W/AAAA4KwI4j8AAACgYx34vwAAAMBJxfm/AAAAwCyq978AAADAYarbPwAAACDVAMC/AAAAIB0H6T8AAABgjZT5vwAAAMDw77u/AAAAAOri5j8AAABgDgqkPwAAAKDN5PQ/AAAA4FmQzz8AAABgNqT/vwAAACBXU5I/AAAAwIDA/T8AAAAgKPoEQAAAAKCOntc/AAAAQMpW2D8AAADgL3jJPwAAAOA3OM6/AAAAwAtr0z8AAADADs7cvwAAAEByVN4/AAAAYI7P5D8AAABA6ajyPwAAAICrV5E/AAAAgPMK4T8AAAAgKVDjvwAAAKAkTsa/AAAAYJ5+4z8AAAAgZCT2vwAAAGDnKN8/AAAAQFAI8L8AAADgqt6gPwAAACDyd9u/AAAAYONq778AAACAvovkvwAAAEBqc+o/AAAAQFt2+T8AAADAnu2+vwAAAKDP6d6/AAAAYBcBvT8AAADAKMCzPwAAAOCuh+2/AAAAACYx9L8AAABgeWDxPwAAAKAI5v4/AAAAIJgw8D8AAABghfv2vwAAAODnE/K/AAAAYJRpwb8AAABAoyr6PwAAAOCi8+Q/AAAAIKFu4j8AAADgnUPyPwAAAKCXApM/AAAA4JPk/L8AAACgKZ3tPwAAAGCkBdi/AAAAoIaH8D8AAABgC/nlvwAAAADHYOQ/AAAAoNeL8T8AAAAg0eDlvwAAAMA36LA/AAAA4BhbSb8AAACAZb7EPwAAAAClIvM/AAAAQAHm9L8AAABAq3b2vwAAACCd9PC/AAAAgBSR0z8AAAAAUJDaPwAAAEAP9ea/AAAAYPerBkAAAAAAbkH/PwAAACCzYwBAAAAAwJpo8b8AAACAr53fvwAAAMCQL/I/AAAAoMmO3b8AAABgPLj2PwAAAEARJ+s/AAAAoDOFqL8AAABg2GTlPwAAAAAMsPA/AAAAwKwT5j8AAAAAyAH1vwAAAAAAW6M/AAAAoC+58r8AAAAAX2q6vwAAAOAVCPM/AAAA4JtX6D8AAADguuHnvwAAAKAyiNq/AAAAIG4W5r8AAABgNG/NvwAAAGDWYAHAAAAAoGhytj8AAABAJIDxPwAAAKDvIr6/AAAAgPgc078AAABgD4TuvwAAAMBLrLe/AAAAoDdE8L8AAABAi3B/vwAAAOBDleC/AAAAYIjd6j8AAADgrvatPwAAAOAksfq/", "dtype": "f8", "shape": "9, 16"}}], "layout": {"font": {"color": "#e8e7ee"}, "height": 620, "margin": {"b": 30, "l": 30, "r": 30, "t": 100}, "paper_bgcolor": "#10131c", "scene": {"bgcolor": "#10131c", "camera": {"eye": {"x": 1.6, "y": -1.7, "z": 1.2}}, "xaxis": {"ticktext": ["Dim 0", "Dim 1", "Dim 2", "Dim 3", "Dim 4", "Dim 5", "Dim 6", "Dim 7", "Dim 8", "Dim 9", "Dim 10", "Dim 11", "Dim 12", "Dim 13", "Dim 14", "Dim 15"], "tickvals": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "title": {"text": "Componente"}}, "yaxis": {"ticktext": ["0: El (ID 33)", "1: gat (ID 38)", "2: o (ID 16)", "3: co (ID 35)", "4: rr (ID 28)", "5: e (ID 8)", "6: en (ID 29)", "7: el (ID 27)", "8: jardín (ID 41)"], "tickvals": [0, 1, 2, 3, 4, 5, 6, 7, 8], "title": {"text": "Posición/token"}}, "zaxis": {"title": {"text": "Valor numérico"}}}, "template": {"data": {"bar": [{"error_x": {"color": "#2a3f5f"}, "error_y": {"color": "#2a3f5f"}, "marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "bar"}], "barpolar": [{"marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "barpolar"}], "carpet": [{"aaxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "baxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "type": "carpet"}], "choropleth": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "choropleth"}], "contour": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "contour"}], "contourcarpet": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "contourcarpet"}], "heatmap": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "heatmap"}], "histogram": [{"marker": {"pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "histogram"}], "histogram2d": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "histogram2d"}], "histogram2dcontour": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "histogram2dcontour"}], "mesh3d": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "type": "mesh3d"}], "parcoords": [{"line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "parcoords"}], "pie": [{"automargin": true, "type": "pie"}], "scatter": [{"fillpattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}, "type": "scatter"}], "scatter3d": [{"line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatter3d"}], "scattercarpet": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattercarpet"}], "scattergeo": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattergeo"}], "scattergl": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattergl"}], "scattermap": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scattermap"}], "scatterpolar": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterpolar"}], "scatterpolargl": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterpolargl"}], "scatterternary": [{"marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "type": "scatterternary"}], "surface": [{"colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "type": "surface"}], "table": [{"cells": {"fill": {"color": "#EBF0F8"}, "line": {"color": "white"}}, "header": {"fill": {"color": "#C8D4E3"}, "line": {"color": "white"}}, "type": "table"}]}, "layout": {"annotationdefaults": {"arrowcolor": "#2a3f5f", "arrowhead": 0, "arrowwidth": 1}, "autotypenumbers": "strict", "coloraxis": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "colorscale": {"diverging": [[0, "#8e0152"], [0.1, "#c51b7d"], [0.2, "#de77ae"], [0.3, "#f1b6da"], [0.4, "#fde0ef"], [0.5, "#f7f7f7"], [0.6, "#e6f5d0"], [0.7, "#b8e186"], [0.8, "#7fbc41"], [0.9, "#4d9221"], [1, "#276419"]], "sequential": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "sequentialminus": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}, "colorway": ["#636efa", "#EF553B", "#00cc96", "#ab63fa", "#FFA15A", "#19d3f3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"], "font": {"color": "#2a3f5f"}, "geo": {"bgcolor": "white", "lakecolor": "white", "landcolor": "#E5ECF6", "showlakes": true, "showland": true, "subunitcolor": "white"}, "hoverlabel": {"align": "left"}, "hovermode": "closest", "paper_bgcolor": "white", "plot_bgcolor": "#E5ECF6", "polar": {"angularaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "bgcolor": "#E5ECF6", "radialaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "scene": {"xaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}, "yaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}, "zaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "gridwidth": 2, "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white"}}, "shapedefaults": {"line": {"color": "#2a3f5f"}}, "ternary": {"aaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "baxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "bgcolor": "#E5ECF6", "caxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "title": {"x": 0.05}, "xaxis": {"automargin": true, "gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "zerolinewidth": 2}, "yaxis": {"automargin": true, "gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "zerolinewidth": 2}}}, "title": {"text": "Superficie de una tabla: la altura representa un valor, no una distancia semántica"}}};Plotly.newPlot("plot-1-2",p.data,p.layout,{responsive:true}).then(()=>{if(p.frames)Plotly.addFrames("plot-1-2",p.frames);});}</script></body></html>

@@ -1,0 +1,11 @@
+# Ejemplos verificados en Python 3.12. Instalar PyTorch para el dispositivo objetivo.
+torch>=2.5,<3
+tokenizers==0.23.3
+nltk==3.10.4
+spacy==3.8.18
+plotly==7.2.0
+pandas==2.2.3
+numpy==2.3.5
+ipython>=8,<10
+nbformat>=5,<6
+# Instalar aparte: python -m spacy download es_core_news_sm

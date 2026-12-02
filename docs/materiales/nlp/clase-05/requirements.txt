@@ -1,0 +1,5 @@
+torch>=2.5,<3
+numpy>=1.26,<3
+pandas>=2.2,<3
+plotly>=6,<8
+ipython>=8,<10
