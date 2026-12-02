@@ -160,7 +160,7 @@ def run(source):
             article.decompose()
         else:
             for li in list(article.find_all('li')):
-                if Path(urlsplit(li.a['href']).path).name in OLD:
+                if Path(urlsplit(li.a['href']).path).name in OLD or Path(urlsplit(li.a['href']).path).name == additions[4]['filename']:
                     li.decompose()
             article.h3.string = NEW[4][1]
             li = home.new_tag('li')
