@@ -35,69 +35,6 @@
     "filename": "clase-05-redes-convolucionales.html"
   },
   {
-    "class": "5",
-    "title": "05 · CNN - Teoría Completa",
-    "slug": "1-cnn-teoria-completa",
-    "annex": "True",
-    "filename": "clase-05-1-cnn-teoria-completa.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Redes Convolucionales Teoría Simplificada",
-    "slug": "1-1-redes-convolucionales-teoria-simplificada",
-    "annex": "True",
-    "filename": "clase-05-1-1-redes-convolucionales-teoria-simplificada.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Mecanismos de Atención",
-    "slug": "2-mecanismos-de-atencion",
-    "annex": "True",
-    "filename": "clase-05-2-mecanismos-de-atencion.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Visión Por Computadora - CNNs",
-    "slug": "3-vision-por-computadora-cnns",
-    "annex": "True",
-    "filename": "clase-05-3-vision-por-computadora-cnns.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Visión Por Computadora - Introducción",
-    "slug": "3-1-vision-por-computadora-introduccion",
-    "annex": "True",
-    "filename": "clase-05-3-1-vision-por-computadora-introduccion.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Visión Por Computadora - R-CNNs",
-    "slug": "3-2-vision-por-computadora-r-cnns",
-    "annex": "True",
-    "filename": "clase-05-3-2-vision-por-computadora-r-cnns.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Visión por Computadora - YOLOv3",
-    "slug": "3-3-vision-por-computadora-yolov3",
-    "annex": "True",
-    "filename": "clase-05-3-3-vision-por-computadora-yolov3.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Transformers y Mecanismos de Atención",
-    "slug": "4-transformers-y-mecanismos-de-atencion",
-    "annex": "True",
-    "filename": "clase-05-4-transformers-y-mecanismos-de-atencion.html"
-  },
-  {
-    "class": "5",
-    "title": "05 · Transformers - Teoría Simplificada",
-    "slug": "4-1-transformers-teoria-simplificada",
-    "annex": "True",
-    "filename": "clase-05-4-1-transformers-teoria-simplificada.html"
-  },
-  {
     "class": "6",
     "title": "06 · Mecanismos de Atención - Parte 1 (v2)",
     "slug": "6-mecanismos-de-atencion-parte-1-v2",
